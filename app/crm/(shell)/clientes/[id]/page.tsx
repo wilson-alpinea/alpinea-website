@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ehSelfService, TAG_SELF_SERVICE } from "@/lib/crm/origem";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -76,8 +77,11 @@ export default async function ClienteDetalhePage({
 
   if (error) console.error("Erro ao carregar cliente:", error);
   if (!cliente) notFound();
+  // Link para o Handover (só admin abre /crm/handover — Wilson, 01/dez/2026).
+  let ehAdminHandover = false;
   {
     const a = await obterAcesso();
+    ehAdminHandover = a?.papel === "admin";
     const dono = donoObrigatorio(a);
     if (!produtoVisivel(a?.permissoes ?? null, "agencia", cliente.produto_principal) || (dono && cliente.responsavel_id !== dono)) notFound();
   }
@@ -340,6 +344,13 @@ export default async function ClienteDetalhePage({
           placeholderSelect="Iniciar em…"
         />
       </div>
+      {ehAdminHandover && cliente.estagio === "fechado_ganho" && (
+        <p className="mt-3 text-right text-sm">
+          <Link href={`/crm/handover/${id}`} className="font-medium text-[#28665D] hover:underline">
+            Handover Comercial → Execução →
+          </Link>
+        </p>
+      )}
 
       {sp.erro === "1" && (
         <p className="mt-4 text-sm text-red-600">Não foi possível salvar as alterações.</p>

@@ -23,7 +23,18 @@ const PRIORIDADES = [
   { id: "3", label: "3 · Estratégica" },
 ];
 
-type Grupo = "" | "abordar" | "contatados" | "conversa" | "parceiro" | "atrasados";
+type Grupo = "" | "forte" | "abordar" | "contatados" | "conversa" | "parceiro" | "atrasados";
+
+// Contato forte (Wilson, 01/dez/2026: "destaque os que tem contato mais forte"):
+// quem decide, com canal direto. A marca fica nas observações, então a equipe
+// liga/desliga pelo próprio formulário, sem mudar o banco.
+const MARCA_FORTE = "[Contato forte]";
+const ehForte = (a: Agencia) => (a.observacoes ?? "").includes(MARCA_FORTE);
+const comMarcaForte = (obs: string, forte: boolean) => {
+  const sem = obs.replace(MARCA_FORTE, "").replace(/^\s+/, "");
+  return forte ? `${MARCA_FORTE} ${sem}`.trim() : sem;
+};
+const OURO = { cor: "#8A6A12", fundo: "#FFF6DD", forte: "#C9A03A" };
 
 const hoje = () => new Date(Date.now() - 3 * 3600_000).toISOString().slice(0, 10);
 const dataBR = (iso: string | null) => (iso ? iso.slice(0, 10).split("-").reverse().join("/") : "—");
@@ -34,6 +45,8 @@ const atrasada = (a: Agencia, dia: string) => !!a.proximo_em && a.proximo_em < d
 
 function noGrupo(a: Agencia, g: Grupo, dia: string) {
   switch (g) {
+    case "forte":
+      return ehForte(a);
     case "abordar":
       return a.status === "a_abordar" || a.status === "buscando_contato";
     case "contatados":
@@ -74,6 +87,7 @@ function LinhaAgencia({ a, n, autor, aoSalvar }: { a: Agencia; n: number; autor:
   const st = statusInfo(a.status);
   const dia = hoje();
   const atrasado = atrasada(a, dia);
+  const forte = ehForte(a);
 
   const salvar = (alteracao: Alteracao) => {
     setErro(null);
@@ -96,17 +110,27 @@ function LinhaAgencia({ a, n, autor, aoSalvar }: { a: Agencia; n: number; autor:
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const campos = ["contato_nome", "contato_email", "email_enviado_em", "ultimo_contato_em", "proximo_passo", "proximo_em", "responsavel", "observacoes"] as const;
-    salvar(avancaStatus(Object.fromEntries(campos.map((c) => [c, String(f.get(c) ?? "")])) as Alteracao));
+    const alteracao = Object.fromEntries(campos.map((c) => [c, String(f.get(c) ?? "")])) as Alteracao;
+    alteracao.observacoes = comMarcaForte(alteracao.observacoes ?? "", f.get("contato_forte") === "on");
+    salvar(avancaStatus(alteracao));
   };
 
   return (
-    <li className={`${CARD} overflow-hidden transition ${aberto ? "ring-1 ring-black/10" : "hover:border-black/15"}`}>
+    <li className={`${CARD} overflow-hidden transition ${forte ? "border-l-4" : ""} ${aberto ? "ring-1 ring-black/10" : "hover:border-black/15"}`} style={forte ? { borderLeftColor: OURO.forte } : undefined}>
       <div className="grid items-center gap-3 px-4 py-3.5 md:grid-cols-[minmax(0,2.3fr)_minmax(0,1.25fr)_minmax(0,1.15fr)_minmax(0,1.7fr)_2rem] md:gap-4">
         <button type="button" onClick={() => setAberto((v) => !v)} aria-expanded={aberto} className="min-w-0 text-left">
           {/* Numeração sequencial na ordem da lista (Wilson, 27/nov/2026) — não o nº da linha da planilha. */}
           <span className="flex items-baseline gap-2.5">
             <span className="w-6 shrink-0 text-right text-[13px] tabular-nums text-[#9AA2AB]">{n}</span>
             <span className="truncate text-[15px] font-semibold text-[#20252B]">{a.conta}</span>
+            {forte && (
+              <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold leading-4" style={{ color: OURO.cor, backgroundColor: OURO.fundo }}>
+                <svg aria-hidden="true" viewBox="0 0 20 20" className="h-3 w-3" fill="currentColor">
+                  <path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7 4.9 17.5 6 11.8 1.7 7.8l5.8-.7z" />
+                </svg>
+                Contato forte
+              </span>
+            )}
           </span>
           <span className="mt-0.5 block truncate pl-[2.125rem] text-[12px] text-[#8A929B]">
             <span className="font-medium" style={{ color: (PRIORIDADE_COR[numPrioridade(a.prioridade)] ?? { cor: "#626B75" }).cor }}>
@@ -115,6 +139,7 @@ function LinhaAgencia({ a, n, autor, aoSalvar }: { a: Agencia; n: number; autor:
             {a.perfil ? ` · ${a.perfil}` : ""}
             {a.grupo && a.grupo !== a.conta ? ` · ${a.grupo}` : ""}
           </span>
+          {forte && a.contato_nome && <span className="mt-0.5 block truncate pl-[2.125rem] text-[12px] font-medium text-[#20252B]">{a.contato_nome}</span>}
         </button>
 
         <label className="relative min-w-0">
@@ -275,6 +300,10 @@ function LinhaAgencia({ a, n, autor, aoSalvar }: { a: Agencia; n: number; autor:
               <span className={ROTULO}>Responsável</span>
               <input name="responsavel" defaultValue={a.responsavel ?? ""} maxLength={60} className={CAMPO} />
             </label>
+            <label className="flex items-center gap-2 text-sm text-[#20252B] sm:col-span-2">
+              <input type="checkbox" name="contato_forte" defaultChecked={forte} className="h-4 w-4 accent-[#C9A03A]" />
+              Contato forte (destacar na lista)
+            </label>
             <label className="sm:col-span-2">
               <span className={ROTULO}>Observações</span>
               <textarea name="observacoes" defaultValue={a.observacoes ?? ""} rows={3} maxLength={4000} className={CAMPO} />
@@ -331,6 +360,7 @@ export function Checklist({ inicial }: { inicial: Agencia[] }) {
 
   const indicadores: { id: Grupo; titulo: string; cor: string; fundo: string; n: number }[] = [
     { id: "", titulo: "Agências", cor: "#24476B", fundo: "#FFFFFF", n: agencias.length },
+    { id: "forte", titulo: "Contato forte", cor: OURO.forte, fundo: OURO.fundo, n: agencias.filter(ehForte).length },
     { id: "abordar", titulo: "A abordar", cor: "#59636F", fundo: "#F7F8F9", n: agencias.filter((a) => noGrupo(a, "abordar", dia)).length },
     { id: "contatados", titulo: "E-mails enviados", cor: "#2F80C9", fundo: "#F4F8FD", n: agencias.filter((a) => noGrupo(a, "contatados", dia)).length },
     { id: "conversa", titulo: "Em conversa", cor: "#7C4FD1", fundo: "#F7F3FD", n: agencias.filter((a) => noGrupo(a, "conversa", dia)).length },
@@ -350,7 +380,7 @@ export function Checklist({ inicial }: { inicial: Agencia[] }) {
       }
       return true;
     })
-    .sort((x, y) => numPrioridade(x.prioridade).localeCompare(numPrioridade(y.prioridade)) || x.ordem - y.ordem);
+    .sort((x, y) => Number(ehForte(y)) - Number(ehForte(x)) || numPrioridade(x.prioridade).localeCompare(numPrioridade(y.prioridade)) || x.ordem - y.ordem);
 
   const atualizar = (nova: Agencia) => setAgencias((lista) => lista.map((a) => (a.ordem === nova.ordem ? nova : a)));
   const filtrosAtivos = !!(busca || prioridade || status || grupo);
@@ -370,7 +400,7 @@ export function Checklist({ inicial }: { inicial: Agencia[] }) {
 
       {/* Indicadores clicáveis — brancos, só um ponto de cor (Wilson, 27/nov/2026: "agora está over demais"). */}
       <section aria-label="Resumo">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
           {indicadores.map((ind) => {
             const sel = grupo === ind.id && ind.id !== "";
             const alerta = ind.id === "atrasados" && ind.n > 0;

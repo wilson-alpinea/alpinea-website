@@ -15,6 +15,8 @@ const NAV_AGENCIA = [
   // Cadastro dos guias (Wilson, 27/nov/2026) — só no CRM de Turismo.
   { href: "/crm/guias", label: "Guia Turístico" },
   { href: "/crm/pipeline", label: "Pipeline" },
+  // Passagem Comercial → Execução das vendas fechadas (Wilson, 01/dez/2026).
+  { href: "/crm/handover", label: "Handover" },
   { href: "/crm/acessos", label: "Acessos" },
   { href: "/crm/comissoes", label: "Comissões" },
   { href: "/crm/precos", label: "Preços" },
