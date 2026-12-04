@@ -136,8 +136,24 @@ export function PrecosPagina({
     setBusca("");
     setAberto(id);
     history.replaceState(null, "", id === "visao" ? window.location.pathname : `#${id}`);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
+  // Detalhe do produto abre num painel lateral por cima da visão geral
+  // (Wilson, 04/dez/2026: "ver detalhes e editar sem sair da página").
+  const fechar = () => abrir("visao");
+  const painelAberto = aberto !== "visao";
+  useEffect(() => {
+    if (!painelAberto) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !revisando) abrir("visao");
+    };
+    window.addEventListener("keydown", onKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+    };
+  }, [painelAberto, revisando]);
   const doProduto = (id: string) => parametros.filter((p) => p.grupo === id);
   const editadosNo = (id: string) => mudancas.filter((m) => m.p.grupo === id).length;
   const alteradosNo = (id: string) => doProduto(id).filter((p) => p.salvo !== null).length;
@@ -395,11 +411,11 @@ export function PrecosPagina({
                 ))}
               {resultados.length === 0 && <p className="rounded-xl bg-black/[0.03] px-4 py-6 text-center text-sm text-[#626B75]">Nada encontrado.</p>}
             </>
-          ) : !produtoAberto ? (
+          ) : (
             <>
               <div>
                 <h2 className="text-lg text-[#20252B]">Visão geral</h2>
-                <p className="text-[13px] text-[#626B75]">Preço base de cada produto com os valores atuais. Clique para editar.</p>
+                <p className="text-[13px] text-[#626B75]">Preço base de cada produto com os valores atuais. Clique num produto para ver os detalhes e editar aqui mesmo.</p>
               </div>
               {categorias.map((c) => {
                 const lista = produtos.filter((g) => g.categoria === c.id);
@@ -419,7 +435,10 @@ export function PrecosPagina({
                             key={g.id}
                             type="button"
                             onClick={() => abrir(g.id)}
-                            className={`group flex flex-col rounded-2xl border border-t-[3px] border-black/[0.06] bg-white p-4 text-left transition hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-18px_rgba(0,0,0,0.3)] ${SOMBRA}`}
+                            aria-current={aberto === g.id ? "true" : undefined}
+                            className={`group flex flex-col rounded-2xl border border-t-[3px] bg-white p-4 text-left transition hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-18px_rgba(0,0,0,0.3)] ${SOMBRA} ${
+                              aberto === g.id ? "border-[#24476B]/40 ring-2 ring-[#24476B]/20" : "border-black/[0.06]"
+                            }`}
                             style={{ borderTopColor: c.cor }}
                           >
                             <span className="flex items-center gap-3">
@@ -444,26 +463,6 @@ export function PrecosPagina({
                   </div>
                 );
               })}
-            </>
-          ) : (
-            <>
-              <div className={`rounded-2xl border border-t-[3px] border-black/[0.06] bg-white p-5 md:p-6 ${SOMBRA}`} style={{ borderTopColor: corDe(produtoAberto) }}>
-                <div className="flex items-start gap-4">
-                  <Icone src={produtoAberto.icone} className="h-14 w-14 shrink-0" />
-                  <div className="min-w-0">
-                    <p className="text-[12px] font-semibold uppercase tracking-[0.12em]" style={{ color: corDe(produtoAberto) }}>
-                      {categorias.find((c) => c.id === produtoAberto.categoria)?.nome}
-                    </p>
-                    <h2 className="text-xl text-[#20252B]">{produtoAberto.nome}</h2>
-                    <p className="mt-1 text-sm text-[#626B75]">{produtoAberto.descricao}</p>
-                    <p className="mt-1 text-[12px] text-[#8A939C]">Onde aparece: {produtoAberto.onde}</p>
-                  </div>
-                </div>
-              </div>
-
-              <CartaoSimulacao sim={simulacaoDe(produtoAberto.id)} cor={corDe(produtoAberto)} />
-
-              {secoesDe(doProduto(produtoAberto.id))}
             </>
           )}
         </div>
@@ -520,6 +519,75 @@ export function PrecosPagina({
           </div>
         </div>
       )}
+
+      {produtoAberto &&
+        createPortal(
+          <div className="fixed inset-0 z-[90] flex justify-end" role="dialog" aria-modal="true" aria-labelledby="titulo-produto">
+            <button type="button" aria-label="Fechar detalhes" onClick={fechar} className="absolute inset-0 cursor-default bg-black/30" />
+            <div className="relative flex h-full w-full max-w-3xl flex-col bg-[#FAF9F6] shadow-[-24px_0_48px_-24px_rgba(0,0,0,0.35)]">
+              <div className="flex items-center gap-3 border-b border-black/[0.06] bg-white px-4 py-3 md:px-6">
+                <Icone src={produtoAberto.icone} className="h-9 w-9 shrink-0" />
+                <div className="min-w-0 flex-1">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: corDe(produtoAberto) }}>
+                    {categorias.find((c) => c.id === produtoAberto.categoria)?.nome}
+                  </p>
+                  <h2 id="titulo-produto" className="truncate text-lg text-[#20252B]">{produtoAberto.nome}</h2>
+                </div>
+                {(() => {
+                  const idx = produtos.findIndex((g) => g.id === produtoAberto.id);
+                  const ant = produtos[idx - 1];
+                  const prox = produtos[idx + 1];
+                  const seta = "flex h-9 w-9 items-center justify-center rounded-full border border-black/10 text-[#20252B] hover:bg-black/[0.03] disabled:opacity-30";
+                  return (
+                    <div className="flex items-center gap-1.5">
+                      <button type="button" className={seta} disabled={!ant} onClick={() => ant && abrir(ant.id)} aria-label={ant ? `Anterior: ${ant.nome}` : "Anterior"} title={ant?.nome}>
+                        ‹
+                      </button>
+                      <button type="button" className={seta} disabled={!prox} onClick={() => prox && abrir(prox.id)} aria-label={prox ? `Próximo: ${prox.nome}` : "Próximo"} title={prox?.nome}>
+                        ›
+                      </button>
+                      <button type="button" className={`${seta} ml-1`} onClick={fechar} aria-label="Fechar">
+                        ✕
+                      </button>
+                    </div>
+                  );
+                })()}
+              </div>
+              <div className="flex-1 space-y-5 overflow-y-auto px-4 py-5 md:px-6">
+                <div>
+                  <p className="text-sm text-[#626B75]">{produtoAberto.descricao}</p>
+                  <p className="mt-1 text-[12px] text-[#8A939C]">Onde aparece: {produtoAberto.onde}</p>
+                </div>
+
+                <CartaoSimulacao sim={simulacaoDe(produtoAberto.id)} cor={corDe(produtoAberto)} />
+
+                {secoesDe(doProduto(produtoAberto.id))}
+              </div>
+              {(mudancas.length > 0 || invalidos > 0) && (
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/10 bg-white px-4 py-3 md:px-6">
+                  <span className="text-sm text-[#20252B]">
+                    {mudancas.length} alteração(ões)
+                    {invalidos > 0 && <span className="text-[#B42318]"> · {invalidos} valor(es) inválido(s)</span>}
+                  </span>
+                  <div className="flex gap-2">
+                    <button type="button" onClick={() => setEdicoes({})} disabled={pendente} className="rounded-full border border-black/15 px-4 py-2 text-sm text-[#20252B] hover:bg-black/[0.03] disabled:opacity-50">
+                      Descartar
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setRevisando(true)}
+                      disabled={pendente || invalidos > 0 || mudancas.length === 0 || erroBanco}
+                      className="rounded-full bg-[#24476B] px-5 py-2 text-sm font-medium text-white hover:bg-[#1c3956] disabled:opacity-50"
+                    >
+                      Revisar e salvar
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>,
+          document.body,
+        )}
 
       {revisando &&
         createPortal(

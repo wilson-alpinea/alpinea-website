@@ -172,10 +172,10 @@ export function simular(produto: string, v: V): Simulacao | null {
       return {
         titulo: "Preço de venda por pessoa",
         linhas: [
-          { rotulo: "Tokyo Disneyland", valor: usd(padrao(v, v("ingressos.disneyland"))), base: true },
+          { rotulo: "Tokyo Disneyland", valor: usd(Math.round(v("ingressos.disneyland") * v("ingressos.disneyMargem"))), base: true },
           { rotulo: "Universal Studios Japan", valor: usd(padrao(v, v("ingressos.usj"))) },
           { rotulo: "USJ Express Pass 4", valor: usd(padrao(v, v("ingressos.usjExpress4"))) },
-          { rotulo: "Família de 4 — Disneyland", valor: usd(padrao(v, v("ingressos.disneyland")) * 4) },
+          { rotulo: "Família de 4 — Disneyland", valor: usd(Math.round(v("ingressos.disneyland") * v("ingressos.disneyMargem")) * 4) },
         ],
       };
     case "servicos":
