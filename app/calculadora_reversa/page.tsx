@@ -4427,35 +4427,7 @@ export default function CalculadoraReversaPage() {
                 );
               })}
             </div>
-            {(ingressosSelecionados.has("disneyland") || ingressosSelecionados.has("disneysea")) && (
-              <div className="mt-3 rounded-lg border border-black/10 bg-black/[0.02] p-3">
-                <p className="flex items-center gap-1.5 text-xs font-medium text-[#0A2540]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/images/ingressos/disneyland-logo.png" alt="" className="h-10 w-auto max-w-[7rem] shrink-0 object-contain" />
-                  + Disney Premier Access (fast pass pago)
-                </p>
-                <p className="mt-0.5 text-[10px] text-black/60">
-                  Vendido por atração (¥1.000 a ¥3.500 cada, conforme popularidade) — escolha
-                  quantas o cliente quer, não é um pacote fechado.
-                </p>
-                <div className="mt-2 max-w-xs">
-                  <NumberStepper
-                    label="Quantidade de atrações"
-                    value={premierAccessAtracoes}
-                    onChange={setPremierAccessAtracoes}
-                    min={0}
-                    max={8}
-                    formatValue={(v) =>
-                      v === 0
-                        ? "Sem Premier Access"
-                        : `${v} ${v === 1 ? "atração" : "atrações"} · ${formatMoedaDeUSD(
-                            v * PRECO_DISNEY_PREMIER_ACCESS_POR_ATRACAO_USD_PAX,
-                          )}/pessoa`
-                    }
-                  />
-                </div>
-              </div>
-            )}
+            {/* Premier Access removido — Wilson, 04/dez/2026: Disney é ingresso único; só a USJ tem fura-fila (Express) vendido à parte. */}
             {ingressosSelecionados.has("usj") && (
               <div className="mt-3 rounded-lg border border-black/10 bg-black/[0.02] p-3">
                 <p className="flex items-center gap-1.5 text-xs font-medium text-[#0A2540]">

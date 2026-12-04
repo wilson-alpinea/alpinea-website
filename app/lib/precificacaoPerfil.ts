@@ -352,18 +352,12 @@ export function calcularComponentesRitmo(p: {
     },
     { ...config, comercial: { ...config.comercial, arredondarPara: 0 } },
   );
-  const a = resultado.admin;
-  // Preço final por categoria = custo ajustado / (1 − margem) × imposto (mesma conta do motor).
-  const paraBRL = (custoUSD: number) => Math.round(precoDeVenda(custoUSD, config) * p.cotacaoUSD);
-  const cat = a.custos_variaveis_ajustados;
-  const linhaIngressosEReservas = paraBRL(cat.ingressos + cat.experienciasReservas);
-  // "Transporte urbano do roteiro" e "Coordenação e logística do roteiro"
-  // removidos de todas as calculadoras — Wilson, 04/dez/2026: apareciam como
-  // itens, mas não são serviços separados (já saíam da Calculadora Reversa
-  // desde 13/nov; agora saem também do simulador self-service).
-  const linhas: LinhaRitmo[] = [
-    { chave: "ritmo-ingressos-reservas", label: "Ingressos, experiências e reservas do dia a dia", precoBRL: linhaIngressosEReservas },
-  ].filter((l) => l.precoBRL !== 0);
+  // Nenhuma linha de "ritmo" entra mais nas calculadoras — Wilson, 04/dez/2026:
+  // "Transporte urbano do roteiro", "Coordenação e logística do roteiro" e
+  // "Ingressos, experiências e reservas do dia a dia" apareciam como itens,
+  // mas não são serviços separados. O perfil do viajante continua valendo
+  // para o fee de planejamento (calcularFeePlanejamento) e para os dias mínimos.
+  const linhas: LinhaRitmo[] = [];
   return { linhas, total: linhas.reduce((s, l) => s + l.precoBRL, 0), resultado };
 }
 

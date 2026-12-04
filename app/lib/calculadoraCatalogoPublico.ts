@@ -110,18 +110,20 @@ export const TEMPORADAS: { key: TemporadaKey; nome: string; periodo: string; ico
   },
 ];
 
+// Sakura (mar/abr) +25% sobre os multiplicadores anteriores — Wilson/Vinicius,
+// 04/dez/2026 ("para esse período coloca mais 25%").
 export const TEMPORADA_MULTIPLICADOR_HOTEL: Partial<Record<string, Record<TemporadaKey, number>>> = {
-  tokyo: tabelaP("hotel.temporada.tokyo", { sakura: 1.45, primavera: 1.35, julho: 1.1, outono: 1.3, inverno: 1.1, baixa: 1.0 }),
-  yokohama: tabelaP("hotel.temporada.yokohama", { sakura: 1.25, primavera: 1.2, julho: 1.05, outono: 1.15, inverno: 1.05, baixa: 1.0 }),
-  kyoto: tabelaP("hotel.temporada.kyoto", { sakura: 1.85, primavera: 1.6, julho: 1.15, outono: 1.75, inverno: 1.15, baixa: 1.0 }),
-  osaka: tabelaP("hotel.temporada.osaka", { sakura: 1.4, primavera: 1.3, julho: 1.1, outono: 1.2, inverno: 1.05, baixa: 1.0 }),
-  nagoya: tabelaP("hotel.temporada.nagoya", { sakura: 1.1, primavera: 1.1, julho: 1.05, outono: 1.12, inverno: 1.0, baixa: 1.0 }),
-  kobe: tabelaP("hotel.temporada.kobe", { sakura: 1.08, primavera: 1.08, julho: 1.05, outono: 1.1, inverno: 1.0, baixa: 1.0 }),
-  hiroshima: tabelaP("hotel.temporada.hiroshima", { sakura: 1.15, primavera: 1.15, julho: 1.1, outono: 1.2, inverno: 1.0, baixa: 1.0 }),
-  fukuoka: tabelaP("hotel.temporada.fukuoka", { sakura: 1.12, primavera: 1.15, julho: 1.1, outono: 1.12, inverno: 1.0, baixa: 1.0 }),
-  hokkaido: tabelaP("hotel.temporada.hokkaido", { sakura: 1.12, primavera: 1.2, julho: 1.15, outono: 1.05, inverno: 1.55, baixa: 1.0 }),
-  okinawa: tabelaP("hotel.temporada.okinawa", { sakura: 1.1, primavera: 1.35, julho: 1.4, outono: 1.03, inverno: 0.85, baixa: 1.0 }),
-  niseko: tabelaP("hotel.temporada.niseko", { sakura: 0.85, primavera: 0.85, julho: 1.08, outono: 1.1, inverno: 2.8, baixa: 1.0 }),
+  tokyo: tabelaP("hotel.temporada.tokyo", { sakura: 1.81, primavera: 1.35, julho: 1.1, outono: 1.3, inverno: 1.1, baixa: 1.0 }),
+  yokohama: tabelaP("hotel.temporada.yokohama", { sakura: 1.56, primavera: 1.2, julho: 1.05, outono: 1.15, inverno: 1.05, baixa: 1.0 }),
+  kyoto: tabelaP("hotel.temporada.kyoto", { sakura: 2.31, primavera: 1.6, julho: 1.15, outono: 1.75, inverno: 1.15, baixa: 1.0 }),
+  osaka: tabelaP("hotel.temporada.osaka", { sakura: 1.75, primavera: 1.3, julho: 1.1, outono: 1.2, inverno: 1.05, baixa: 1.0 }),
+  nagoya: tabelaP("hotel.temporada.nagoya", { sakura: 1.38, primavera: 1.1, julho: 1.05, outono: 1.12, inverno: 1.0, baixa: 1.0 }),
+  kobe: tabelaP("hotel.temporada.kobe", { sakura: 1.35, primavera: 1.08, julho: 1.05, outono: 1.1, inverno: 1.0, baixa: 1.0 }),
+  hiroshima: tabelaP("hotel.temporada.hiroshima", { sakura: 1.44, primavera: 1.15, julho: 1.1, outono: 1.2, inverno: 1.0, baixa: 1.0 }),
+  fukuoka: tabelaP("hotel.temporada.fukuoka", { sakura: 1.4, primavera: 1.15, julho: 1.1, outono: 1.12, inverno: 1.0, baixa: 1.0 }),
+  hokkaido: tabelaP("hotel.temporada.hokkaido", { sakura: 1.4, primavera: 1.2, julho: 1.15, outono: 1.05, inverno: 1.55, baixa: 1.0 }),
+  okinawa: tabelaP("hotel.temporada.okinawa", { sakura: 1.38, primavera: 1.35, julho: 1.4, outono: 1.03, inverno: 0.85, baixa: 1.0 }),
+  niseko: tabelaP("hotel.temporada.niseko", { sakura: 1.06, primavera: 0.85, julho: 1.08, outono: 1.1, inverno: 2.8, baixa: 1.0 }),
 };
 
 export const MESES_NOME = [

@@ -99,8 +99,11 @@ export const DIARIA_ESIM_USD_PAX = comMargemEImposto(P("conectividade.esimCustoU
 
 // ── Ingressos ── (custo USD por pessoa)
 export const PRECO_INGRESSO_DISNEY_UNIVERSAL_USD_PAX = comMargemEImposto(P("ingressos.disneyUniversal", 83));
-export const PRECO_INGRESSO_DISNEYLAND_TOKYO_USD_PAX = comMargemEImposto(P("ingressos.disneyland", 63));
-export const PRECO_INGRESSO_DISNEYSEA_USD_PAX = comMargemEImposto(P("ingressos.disneysea", 63));
+// Disney (Wilson/Vinicius, 04/dez/2026): custo do ingresso adulto ~R$ 325,60
+// (≈ US$ 60) com margem própria de 30% sobre o custo, em vez da margem padrão.
+export const MARGEM_INGRESSO_DISNEY = P("ingressos.disneyMargem", 1.3);
+export const PRECO_INGRESSO_DISNEYLAND_TOKYO_USD_PAX = Math.round(P("ingressos.disneyland", 60) * MARGEM_INGRESSO_DISNEY);
+export const PRECO_INGRESSO_DISNEYSEA_USD_PAX = Math.round(P("ingressos.disneysea", 60) * MARGEM_INGRESSO_DISNEY);
 export const PRECO_DISNEY_PREMIER_ACCESS_POR_ATRACAO_USD_PAX = comMargemEImposto(P("ingressos.disneyPremierAccess", 11));
 export const PRECO_INGRESSO_USJ_USD_PAX = comMargemEImposto(P("ingressos.usj", 72));
 export const PRECO_EXPRESS_PASS_USJ_4_USD_PAX = comMargemEImposto(P("ingressos.usjExpress4", 87));

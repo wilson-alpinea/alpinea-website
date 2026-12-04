@@ -1959,29 +1959,7 @@ export default function SimuladorViagem({ modo = "simulador" }: { modo?: "simula
                 })}
               </div>
 
-              {(ingressos.has("disneyland") || ingressos.has("disneysea")) && (
-                <div className="mt-3 rounded-lg border border-black/10 bg-black/[0.03] p-3">
-                  <p className="text-xs font-medium text-black/80">+ Disney Premier Access (fast pass pago)</p>
-                  <p className="mt-0.5 text-[11px] leading-4 text-black/60">
-                    Vendido por atração, conforme a popularidade — escolha quantas quiser.
-                  </p>
-                  <div className="mt-2 max-w-xs">
-                    <NumberStepper
-                      label="Quantidade de atrações"
-                      value={premierAtracoes}
-                      onChange={setPremierAtracoes}
-                      min={0}
-                      max={8}
-                      formatValue={(v) =>
-                        v === 0
-                          ? "Sem Premier Access"
-                          : `${v} ${v === 1 ? "atração" : "atrações"} · ${rotuloUSD(v * PRECO_DISNEY_PREMIER_ACCESS_POR_ATRACAO_USD_PAX)}/pessoa`
-                      }
-                    />
-                  </div>
-                </div>
-              )}
-
+              {/* Premier Access removido — Wilson, 04/dez/2026: Disney é ingresso único; só a USJ tem fura-fila (Express) vendido à parte. */}
               {ingressos.has("usj") && (
                 <div className="mt-3 rounded-lg border border-black/10 bg-black/[0.03] p-3">
                   <p className="text-xs font-medium text-black/80">+ USJ Express Pass (fast pass pago)</p>
