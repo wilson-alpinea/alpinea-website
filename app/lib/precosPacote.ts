@@ -121,6 +121,14 @@ export const DIARIA_CONCIERGE_USD = comMargemEImposto(P("servicos.concierge", 35
 
 // ── Aéreo ── (Economy em BRL; demais em USD; First Class só com imposto)
 export const PRECO_AEREO_ECONOMY_BRL = comMargemEImposto(P("aereo.economyCustoBRL", 8000));
+// Economy na temporada Sakura (mar/abr) — Wilson, 04/dez/2026: a passagem
+// distorce muito no período (Emirates ~R$ 17 mil de custo); considerar
+// R$ 14.900 de custo por pessoa.
+export const PRECO_AEREO_ECONOMY_SAKURA_BRL = comMargemEImposto(P("aereo.economySakuraCustoBRL", 14900));
+/** Economy por pessoa (com margem e imposto) conforme a temporada. */
+export function precoAereoEconomyBRL(temporada?: string | null) {
+  return temporada === "sakura" ? PRECO_AEREO_ECONOMY_SAKURA_BRL : PRECO_AEREO_ECONOMY_BRL;
+}
 export const PRECO_AEREO_PREMIUM_ECONOMY_USD = comMargemEImposto(P("aereo.premiumEconomyCustoUSD", 3200));
 export const PRECO_AEREO_BUSINESS_USD = comMargemEImposto(P("aereo.businessCustoUSD", 6000));
 export const PRECO_AEREO_FIRST_USD = Math.round(P("aereo.firstCustoUSD", 17500) * IMPOSTO_SOBRE_LUCRO);

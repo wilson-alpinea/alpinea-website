@@ -160,7 +160,7 @@ export async function POST(req: Request) {
     }
 
     await enviarEmailResend({
-      to: ["wilson@alpinea.io", "financeiro@ajisaiwork.com.br"],
+      to: ["wilson@alpinea.io", "vinicius@ajisaiwork.com.br", "financeiro@ajisaiwork.com.br"],
       replyTo: email,
       subject: `[${TAG_SELF_SERVICE}] Seguro Viagem (Real Seguro Viagem) — ${nome}`,
       text: resumo,

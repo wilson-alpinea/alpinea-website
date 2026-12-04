@@ -357,12 +357,12 @@ export function calcularComponentesRitmo(p: {
   const paraBRL = (custoUSD: number) => Math.round(precoDeVenda(custoUSD, config) * p.cotacaoUSD);
   const cat = a.custos_variaveis_ajustados;
   const linhaIngressosEReservas = paraBRL(cat.ingressos + cat.experienciasReservas);
-  const linhaTransporte = paraBRL(cat.transporteUrbano);
-  const linhaOperacional = paraBRL(cat.complexidadeOperacional);
+  // "Transporte urbano do roteiro" e "Coordenação e logística do roteiro"
+  // removidos de todas as calculadoras — Wilson, 04/dez/2026: apareciam como
+  // itens, mas não são serviços separados (já saíam da Calculadora Reversa
+  // desde 13/nov; agora saem também do simulador self-service).
   const linhas: LinhaRitmo[] = [
     { chave: "ritmo-ingressos-reservas", label: "Ingressos, experiências e reservas do dia a dia", precoBRL: linhaIngressosEReservas },
-    { chave: "ritmo-transporte", label: "Transporte urbano do roteiro", precoBRL: linhaTransporte },
-    { chave: "ritmo-operacional", label: "Coordenação e logística do roteiro", precoBRL: linhaOperacional },
   ].filter((l) => l.precoBRL !== 0);
   return { linhas, total: linhas.reduce((s, l) => s + l.precoBRL, 0), resultado };
 }

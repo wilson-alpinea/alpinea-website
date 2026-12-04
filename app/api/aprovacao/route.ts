@@ -1,3 +1,4 @@
+import { EMAILS_EQUIPE_TURISMO } from "../../../lib/email/equipeTurismo";
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -79,7 +80,7 @@ export async function POST(req: Request) {
       },
       body: JSON.stringify({
         from: "Alpinea <contato@alpinea.io>",
-        to: ["wilson@alpinea.io"],
+        to: EMAILS_EQUIPE_TURISMO,
         subject,
         text: textBody,
         html: htmlBody,

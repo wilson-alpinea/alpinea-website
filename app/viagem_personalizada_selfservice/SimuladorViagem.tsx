@@ -16,8 +16,6 @@ import {
   FATOR_QUARTO,
   DIARIA_HOTEL,
   CLASSES_AEREO,
-  PRECO_AEREO_ECONOMY_BRL,
-  PRECO_AEREO_PREMIUM_ECONOMY_USD,
   PRECO_AEREO_BUSINESS_USD,
   PRECO_AEREO_FIRST_USD,
   DIARIA_SEGURO_VIAGEM,
@@ -43,6 +41,7 @@ import {
   GORJETA_GUIA_USD_PAX_DIA,
   PRECO_CAMBIO_BRASIL,
 } from "../components/CustomPackageCard";
+import { precoAereoEconomyBRL } from "../lib/precosPacote";
 import { MotoristaPrivadoPicker } from "../components/MotoristaPrivadoPicker";
 import {
   SELECAO_MOTORISTA_VAZIA,
@@ -161,13 +160,17 @@ function precoHotelCalc(
   return Math.round(DIARIA_HOTEL[categoria] * dias * FATOR_QUARTO[tipoQuarto] * multCidade * pessoas);
 }
 
-function precoAereoCalc(classe: ClasseAereo, pessoas: number, cambioCotacao: number, ajustePorPessoa = 0) {
+function precoAereoCalc(
+  classe: ClasseAereo,
+  pessoas: number,
+  cambioCotacao: number,
+  ajustePorPessoa = 0,
+  temporada?: TemporadaKey,
+) {
   const ajuste = Math.round(ajustePorPessoa * pessoas);
   if (classe === "First Class") return Math.round(PRECO_AEREO_FIRST_USD * cambioCotacao * pessoas) + ajuste;
   if (classe === "Business") return Math.round(PRECO_AEREO_BUSINESS_USD * cambioCotacao * pessoas) + ajuste;
-  if (classe === "Premium Economy")
-    return Math.round(PRECO_AEREO_PREMIUM_ECONOMY_USD * cambioCotacao * pessoas) + ajuste;
-  return PRECO_AEREO_ECONOMY_BRL * pessoas + ajuste;
+  return precoAereoEconomyBRL(temporada) * pessoas + ajuste;
 }
 
 function multiplicadorTemporadaCidades(cidades: DestinoKey[], temporada: TemporadaKey) {
@@ -390,7 +393,7 @@ function simular(params: {
   const ajusteAereo = params.ajusteAereoPorPessoa;
   const indiceHotelMax = CATEGORIAS_HOTEL.indexOf(params.hotelMax);
   const indiceClasseMax = CLASSES_AEREO.indexOf(params.classeMax);
-  const aereoEconomy = precoAereoCalc("Economy", pessoas, cambioCotacao, ajusteAereo);
+  const aereoEconomy = precoAereoCalc("Economy", pessoas, cambioCotacao, ajusteAereo, params.temporada);
 
   function categoriaPara(multTemp: number): CategoriaHotel {
     let escolhida: CategoriaHotel = CATEGORIAS_HOTEL[0];
@@ -421,7 +424,7 @@ function simular(params: {
   let classeAereo: ClasseAereo = CLASSES_AEREO[0];
   for (const classe of CLASSES_AEREO) {
     if (CLASSES_AEREO.indexOf(classe) > indiceClasseMax) break;
-    const aereo = precoAereoCalc(classe, pessoas, cambioCotacao, ajusteAereo);
+    const aereo = precoAereoCalc(classe, pessoas, cambioCotacao, ajusteAereo, params.temporada);
     if (roteiro + seguro + extrasTotal + hotelEscolhido + precoCafe + aereo <= orcamento) {
       classeAereo = classe;
     } else {
@@ -429,7 +432,7 @@ function simular(params: {
     }
   }
 
-  const aereoEscolhido = precoAereoCalc(classeAereo, pessoas, cambioCotacao, ajusteAereo);
+  const aereoEscolhido = precoAereoCalc(classeAereo, pessoas, cambioCotacao, ajusteAereo, params.temporada);
   const total = roteiro + seguro + extrasTotal + hotelEscolhido + precoCafe + aereoEscolhido;
 
   return {

@@ -23,8 +23,6 @@ import {
   DIARIA_HOTEL,
   ADICIONAL_CAFE_MANHA_POR_PESSOA_DIA,
   CLASSES_AEREO,
-  PRECO_AEREO_ECONOMY_BRL,
-  PRECO_AEREO_PREMIUM_ECONOMY_USD,
   PRECO_AEREO_BUSINESS_USD,
   PRECO_AEREO_FIRST_USD,
   DIARIA_GUIA_USD,
@@ -106,6 +104,7 @@ import {
 } from "../lib/calculadoraCatalogoPublico";
 import { IDADE_LIMITE_SEGURO, multiplicadorSeguroPorIdade, textoFaixasSeguroIdade } from "../lib/precoSeguroViagem";
 
+import { precoAereoEconomyBRL } from "../lib/precosPacote";
 type IngressoKey = "disneyland" | "disneysea" | "usj" | "teamlabTokyo" | "teamlabKyoto";
 
 // Catálogo de ingressos/experiências oferecidos na Calculadora Reversa —
@@ -2008,12 +2007,7 @@ export default function CalculadoraReversaPage() {
       : Math.round((BAGAGEM_OPCOES.find((b) => b.key === bagagem)?.ajusteBRL ?? 0) * pessoas);
     const precoAereoEconomy = aereoManual
       ? Math.round(aereoValorManual * pessoas)
-      : Math.round(PRECO_AEREO_ECONOMY_BRL * pessoas) + ajusteOrigemVooBRL + ajusteBagagemBRL;
-    const precoAereoPremiumEconomy = aereoManual
-      ? precoAereoEconomy
-      : Math.round(PRECO_AEREO_PREMIUM_ECONOMY_USD * cambioCotacao * pessoas) +
-        ajusteOrigemVooBRL +
-        ajusteBagagemBRL;
+      : Math.round(precoAereoEconomyBRL(temporada) * pessoas) + ajusteOrigemVooBRL + ajusteBagagemBRL;
     const precoAereoBusiness = aereoManual
       ? precoAereoEconomy
       : Math.round(PRECO_AEREO_BUSINESS_USD * cambioCotacao * pessoas) + ajusteOrigemVooBRL + ajusteBagagemBRL;
@@ -2024,7 +2018,6 @@ export default function CalculadoraReversaPage() {
     function precoClasseAereo(classe: (typeof CLASSES_AEREO)[number]) {
       if (classe === "First Class") return precoAereoFirst;
       if (classe === "Business") return precoAereoBusiness;
-      if (classe === "Premium Economy") return precoAereoPremiumEconomy;
       return precoAereoEconomy;
     }
 
@@ -2366,7 +2359,7 @@ export default function CalculadoraReversaPage() {
     // 5) Upgrade de classe do voo — pulado quando o valor da passagem é manual.
     if (!aereoManual) {
       const indiceMaximoAereo = CLASSES_AEREO.indexOf(classeAereoMaxima);
-      for (const classe of ["Premium Economy", "Business", "First Class"] as const) {
+      for (const classe of ["Business", "First Class"] as const) {
         if (CLASSES_AEREO.indexOf(classe) > indiceMaximoAereo) break;
         const precoAtual = precoClasseAereo(classeAereoFinal);
         const precoNovo = precoClasseAereo(classe);

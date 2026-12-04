@@ -1,3 +1,4 @@
+import { EMAILS_EQUIPE_TURISMO } from "../../../lib/email/equipeTurismo";
 import { NextResponse } from "next/server";
 import { atribuicaoDaRequisicao } from "../../../lib/crm/atribuicao";
 import { createHash } from "node:crypto";
@@ -60,7 +61,7 @@ async function notificarPorEmail(params: {
       },
       body: JSON.stringify({
         from: "Ajisai <contato@alpinea.io>",
-        to: ["wilson@alpinea.io"],
+        to: EMAILS_EQUIPE_TURISMO,
         reply_to: params.email || undefined,
         subject: `[${TAG_SELF_SERVICE}] Novo pedido de ${params.nomeProduto} — ${params.nome}`,
         text: params.resumoTexto,

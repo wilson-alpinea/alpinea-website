@@ -114,7 +114,7 @@ export async function processarPedidosEsimPagos(supabase: SupabaseClient, pagame
     });
 
     await enviarEmailResend({
-      to: ["wilson@alpinea.io", "financeiro@ajisaiwork.com.br"],
+      to: ["wilson@alpinea.io", "vinicius@ajisaiwork.com.br", "financeiro@ajisaiwork.com.br"],
       subject: falhas.length
         ? `[eSIM] AÇÃO NECESSÁRIA — ${falhas.length} eSIM(s) não emitido(s) na Simpremium`
         : `[eSIM] Emitido na Simpremium — ${linhas[0]!.nome_cliente}`,

@@ -1088,7 +1088,9 @@ export { ROTEIRO_BASE_DIAS, ROTEIRO_PRECO_BASE, ROTEIRO_PRECO_DIA_EXTRA };
 // específica dessa classe) — por isso NÃO leva o multiplicador de margem
 // de novo aqui (senão dobraria a margem); leva só o imposto sobre o lucro,
 // pra ficar no mesmo padrão de carga tributária dos demais itens.
-export const CLASSES_AEREO = ["Economy", "Premium Economy", "Business", "First Class"] as const;
+// Premium Economy removida — Wilson, 04/dez/2026: "baixíssima disponibilidade
+// em geral, não estamos mais vendendo".
+export const CLASSES_AEREO = ["Economy", "Business", "First Class"] as const;
 
 // Preços por item — aéreo, câmbio e serviços adicionais têm valor fixo por
 // viagem; hotel, transporte, guia, JR Pass, seguro viagem e motorista
@@ -1114,8 +1116,6 @@ const OPCOES = [
         return Math.round(PRECO_AEREO_FIRST_USD * ctx.cambioCotacao * ctx.pessoas);
       if (ctx.classeAereo === "Business")
         return Math.round(PRECO_AEREO_BUSINESS_USD * ctx.cambioCotacao * ctx.pessoas);
-      if (ctx.classeAereo === "Premium Economy")
-        return Math.round(PRECO_AEREO_PREMIUM_ECONOMY_USD * ctx.cambioCotacao * ctx.pessoas);
       return PRECO_AEREO_ECONOMY_BRL * ctx.pessoas;
     },
   },

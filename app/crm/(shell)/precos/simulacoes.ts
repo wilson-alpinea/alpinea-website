@@ -109,7 +109,7 @@ export function simular(produto: string, v: V): Simulacao | null {
         titulo: "Ida e volta, por pessoa",
         linhas: [
           { rotulo: "Economy", valor: brl(padrao(v, v("aereo.economyCustoBRL"))), base: true },
-          { rotulo: "Premium Economy", valor: usd(padrao(v, v("aereo.premiumEconomyCustoUSD"))) },
+          { rotulo: "Economy — Sakura (mar/abr)", valor: brl(padrao(v, v("aereo.economySakuraCustoBRL"))) },
           { rotulo: "Business", valor: usd(padrao(v, v("aereo.businessCustoUSD"))) },
           { rotulo: "First Class", valor: usd(Math.round(v("aereo.firstCustoUSD") * v("geral.imposto"))) },
         ],

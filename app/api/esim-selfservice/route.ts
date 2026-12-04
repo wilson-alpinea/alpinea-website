@@ -108,7 +108,7 @@ export async function POST(req: Request) {
     if (!faturado.ok) {
       console.error("[esim] faturado indisponível — venda segue com emissão manual:", faturado.motivo);
       await enviarEmailResend({
-        to: ["wilson@alpinea.io", "financeiro@ajisaiwork.com.br"],
+        to: ["wilson@alpinea.io", "vinicius@ajisaiwork.com.br", "financeiro@ajisaiwork.com.br"],
         subject: "[eSIM] Venda com emissão MANUAL — faturado da Simpremium indisponível",
         text: `Um cliente está comprando eSIM e o faturado da Simpremium está indisponível. Depois do pagamento, emita o eSIM manualmente no portal.\n\nMotivo: ${faturado.motivo}\nCliente: ${nome} — ${email} — ${whatsapp}`,
         html: `<p>Um cliente está comprando eSIM e o faturado da Simpremium está indisponível. <strong>Depois do pagamento, emita o eSIM manualmente no portal.</strong></p><p><strong>Motivo:</strong> ${escapeHtml(faturado.motivo)}<br/><strong>Cliente:</strong> ${escapeHtml(nome)} — ${escapeHtml(email)} — ${escapeHtml(whatsapp)}</p>`,
@@ -239,7 +239,7 @@ export async function POST(req: Request) {
     }
 
     await enviarEmailResend({
-      to: ["wilson@alpinea.io", "financeiro@ajisaiwork.com.br"],
+      to: ["wilson@alpinea.io", "vinicius@ajisaiwork.com.br", "financeiro@ajisaiwork.com.br"],
       replyTo: email,
       subject: `[${TAG_SELF_SERVICE}] Novo pedido de eSIM — ${nome}`,
       text: resumoTexto,

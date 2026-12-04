@@ -1,3 +1,4 @@
+import { EMAILS_EQUIPE_TURISMO } from "../../../lib/email/equipeTurismo";
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -92,7 +93,7 @@ ${message || "Não informado"}
       },
       body: JSON.stringify({
         from: "Alpinea <contato@alpinea.io>",
-        to: ["wilson@alpinea.io"],
+        to: EMAILS_EQUIPE_TURISMO,
         reply_to: email,
         subject: `Novo contato Alpinea — ${name}`,
         text: textBody,

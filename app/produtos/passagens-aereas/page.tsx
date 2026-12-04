@@ -22,11 +22,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatBRL, formatUSD, useCambioUSD } from "../../hooks/useCambioUSD";
 import {
-  PRECO_AEREO_ECONOMY_BRL,
   PRECO_AEREO_PREMIUM_ECONOMY_USD,
   PRECO_AEREO_BUSINESS_USD,
   PRECO_AEREO_FIRST_USD,
 } from "../../components/CustomPackageCard";
+import { precoAereoEconomyBRL } from "../../lib/precosPacote";
+import { MES_PARA_TEMPORADA } from "../../lib/calculadoraCatalogoPublico";
 import { DIFERENCIAIS_AEREO } from "../../lib/diferenciaisAereo";
 import { TERMOS_PDF_PASSAGENS, TERMOS_VERSAO_PASSAGENS, TextoTermosPassagens } from "./TermosPassagens";
 import { display, WHATSAPP_NUMBER, hojeISO } from "../page";
@@ -133,7 +134,6 @@ const nomeDestino = (id: string) => DESTINOS.find((d) => d.id === id)?.nome ?? i
 type Cabine = "economy" | "premium" | "business" | "first";
 const CABINES: { key: Cabine; nome: string; perfil: string }[] = [
   { key: "economy", nome: "Econômica", perfil: "Tarifa mais acessível, com bagagem conforme a companhia" },
-  { key: "premium", nome: "Premium Economy", perfil: "Mais espaço para as pernas e serviço de bordo superior" },
   { key: "business", nome: "Executiva", perfil: "Assento que vira cama, sala VIP e prioridade no embarque" },
   { key: "first", nome: "Primeira Classe", perfil: "Suíte privativa e o serviço mais exclusivo da companhia" },
 ];
@@ -336,9 +336,11 @@ export default function PassagensAereasPage() {
   const tocar = (campo: string) => setTocados((t) => ({ ...t, [campo]: true }));
 
   // ── Valores de referência (ida e volta, por passageiro, em US$) ──
+  // Temporada pela data de ida — Sakura (mar/abr) usa a tarifa Economy de alta (Wilson, 04/dez/2026).
+  const temporadaIda = dataIda ? MES_PARA_TEMPORADA[Number(dataIda.slice(5, 7))] : undefined;
   const referenciaUSD = (c: Cabine) =>
     c === "economy"
-      ? PRECO_AEREO_ECONOMY_BRL / cambioCotacao
+      ? precoAereoEconomyBRL(temporadaIda) / cambioCotacao
       : c === "premium"
         ? PRECO_AEREO_PREMIUM_ECONOMY_USD
         : c === "business"

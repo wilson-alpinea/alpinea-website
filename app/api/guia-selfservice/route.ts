@@ -1,3 +1,4 @@
+import { EMAILS_EQUIPE_TURISMO } from "../../../lib/email/equipeTurismo";
 import { NextResponse } from "next/server";
 import { atribuicaoDaRequisicao } from "../../../lib/crm/atribuicao";
 import { createAdminClient } from "../../../lib/supabase/admin";
@@ -45,7 +46,7 @@ async function notificarPorEmail(params: {
       },
       body: JSON.stringify({
         from: "Ajisai <contato@alpinea.io>",
-        to: ["wilson@alpinea.io"],
+        to: EMAILS_EQUIPE_TURISMO,
         reply_to: params.email || undefined,
         subject: `[${TAG_SELF_SERVICE}] Novo pedido de Guia Turístico — ${params.nome}`,
         text: params.resumoTexto,

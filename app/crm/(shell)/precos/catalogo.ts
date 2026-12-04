@@ -123,6 +123,7 @@ const FIXOS: Record<string, Fixo> = {
   "motorista.cadeirinhaCustoUSD": { grupo: "transporte", secao: "Diárias e adicionais", rotulo: "Adicional cadeirinha (custo)", unidade: "USD", aplica: "motorista" },
   // Aéreo
   "aereo.economyCustoBRL": { grupo: "aereo", secao: "Aéreo internacional (por pessoa)", rotulo: "Economy (custo)", unidade: "BRL", aplica: "padrao" },
+  "aereo.economySakuraCustoBRL": { grupo: "aereo", secao: "Aéreo internacional (por pessoa)", rotulo: "Economy — temporada Sakura, mar/abr (custo)", unidade: "BRL", aplica: "padrao" },
   "aereo.premiumEconomyCustoUSD": { grupo: "aereo", secao: "Aéreo internacional (por pessoa)", rotulo: "Premium Economy (custo)", unidade: "USD", aplica: "padrao" },
   "aereo.businessCustoUSD": { grupo: "aereo", secao: "Aéreo internacional (por pessoa)", rotulo: "Business (custo)", unidade: "USD", aplica: "padrao" },
   "aereo.firstCustoUSD": { grupo: "aereo", secao: "Aéreo internacional (por pessoa)", rotulo: "First Class (custo — só imposto, sem margem)", unidade: "USD", aplica: "imposto" },

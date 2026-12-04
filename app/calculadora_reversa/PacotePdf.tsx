@@ -246,7 +246,7 @@ const EXPLICACOES_ITEM: Record<
   },
   aereo: {
     texto:
-      "Passagem aérea internacional de ida e volta, já incluindo a franquia de bagagem despachada da companhia. A classe pode variar entre Economy, Premium Economy, Business e First Class conforme o pacote escolhido — o valor exibido já reflete a classe confirmada nesta proposta.",
+      "Passagem aérea internacional de ida e volta, já incluindo a franquia de bagagem despachada da companhia. A classe pode variar entre Economy, Business e First Class conforme o pacote escolhido — o valor exibido já reflete a classe confirmada nesta proposta.",
     videoUrl: null,
     // Pedido do Wilson, 16/set/2026: "adicionar link na parte de passagem
     // aerea para duvidas comuns, por exemplo mala, quais tamanhos, o que
