@@ -128,6 +128,11 @@ export const PRECO_AEREO_ECONOMY_BRL = comMargemEImposto(P("aereo.economyCustoBR
 // distorce muito no período (Emirates ~R$ 17 mil de custo); considerar
 // R$ 14.900 de custo por pessoa.
 export const PRECO_AEREO_ECONOMY_SAKURA_BRL = comMargemEImposto(P("aereo.economySakuraCustoBRL", 14900));
+// Visto americano (Wilson/Vinicius, 04/dez/2026): com visto válido dá para
+// cotar conexões pelos EUA — a tarifa internacional fica ~15% mais barata.
+// Não se aplica aos ajustes de origem (trecho doméstico) e bagagem.
+export const DESCONTO_AEREO_VISTO_EUA = P("aereo.descontoVistoEUA", 0.15);
+export const fatorAereoVisto = (temVisto: boolean) => (temVisto ? 1 - DESCONTO_AEREO_VISTO_EUA : 1);
 /** Economy por pessoa (com margem e imposto) conforme a temporada. */
 export function precoAereoEconomyBRL(temporada?: string | null) {
   return temporada === "sakura" ? PRECO_AEREO_ECONOMY_SAKURA_BRL : PRECO_AEREO_ECONOMY_BRL;

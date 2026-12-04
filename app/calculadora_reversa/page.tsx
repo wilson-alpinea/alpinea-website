@@ -104,7 +104,7 @@ import {
 } from "../lib/calculadoraCatalogoPublico";
 import { IDADE_LIMITE_SEGURO, multiplicadorSeguroPorIdade, textoFaixasSeguroIdade } from "../lib/precoSeguroViagem";
 
-import { precoAereoEconomyBRL } from "../lib/precosPacote";
+import { DESCONTO_AEREO_VISTO_EUA, fatorAereoVisto, precoAereoEconomyBRL } from "../lib/precosPacote";
 type IngressoKey = "disneyland" | "disneysea" | "usj" | "teamlabTokyo" | "teamlabKyoto";
 
 // Catálogo de ingressos/experiências oferecidos na Calculadora Reversa —
@@ -1584,6 +1584,8 @@ export default function CalculadoraReversaPage() {
   const [origemVoo, setOrigemVoo] = useState<OrigemVooKey>("saoPaulo");
   const [aeroportoChegada, setAeroportoChegada] = useState<AeroportoChegadaKey>("tokyoNarita");
   const [bagagem, setBagagem] = useState<BagagemKey>("uma");
+  // Visto americano (Wilson, 04/dez/2026): com visto, aéreo ~15% mais barato.
+  const [temVistoEUA, setTemVistoEUA] = useState(false);
   const [flexibilidadeDatas, setFlexibilidadeDatas] = useState<FlexibilidadeDatasKey>("fixas");
   const [mesEstimado, setMesEstimado] = useState<number | null>(null);
   // Bloco administrativo da proposta — pedido do Wilson, 14/set/2026.
@@ -2005,15 +2007,16 @@ export default function CalculadoraReversaPage() {
     const ajusteBagagemBRL = aereoManual
       ? 0
       : Math.round((BAGAGEM_OPCOES.find((b) => b.key === bagagem)?.ajusteBRL ?? 0) * pessoas);
+    const fatorAereo = fatorAereoVisto(temVistoEUA);
     const precoAereoEconomy = aereoManual
       ? Math.round(aereoValorManual * pessoas)
-      : Math.round(precoAereoEconomyBRL(temporada) * pessoas) + ajusteOrigemVooBRL + ajusteBagagemBRL;
+      : Math.round(precoAereoEconomyBRL(temporada) * fatorAereo * pessoas) + ajusteOrigemVooBRL + ajusteBagagemBRL;
     const precoAereoBusiness = aereoManual
       ? precoAereoEconomy
-      : Math.round(PRECO_AEREO_BUSINESS_USD * cambioCotacao * pessoas) + ajusteOrigemVooBRL + ajusteBagagemBRL;
+      : Math.round(PRECO_AEREO_BUSINESS_USD * fatorAereo * cambioCotacao * pessoas) + ajusteOrigemVooBRL + ajusteBagagemBRL;
     const precoAereoFirst = aereoManual
       ? precoAereoEconomy
-      : Math.round(PRECO_AEREO_FIRST_USD * cambioCotacao * pessoas) + ajusteOrigemVooBRL + ajusteBagagemBRL;
+      : Math.round(PRECO_AEREO_FIRST_USD * fatorAereo * cambioCotacao * pessoas) + ajusteOrigemVooBRL + ajusteBagagemBRL;
 
     function precoClasseAereo(classe: (typeof CLASSES_AEREO)[number]) {
       if (classe === "First Class") return precoAereoFirst;
@@ -2667,6 +2670,7 @@ export default function CalculadoraReversaPage() {
     moedaExibicao,
     origemVoo,
     bagagem,
+    temVistoEUA,
     hotelManual,
     hotelDiariaManual,
     hotelCategoriaManual,
@@ -3504,6 +3508,21 @@ export default function CalculadoraReversaPage() {
                       : `+ ${formatBRL(ORIGENS_VOO.find((o) => o.key === origemVoo)?.ajusteBRL ?? 0)}/pessoa no aéreo (trecho doméstico até um hub internacional).`}
                 </span>
               </label>
+              <label className="mt-3 flex items-center gap-2 text-sm text-[#0A2540]">
+                <input
+                  type="checkbox"
+                  checked={temVistoEUA}
+                  onChange={(e) => setTemVistoEUA(e.target.checked)}
+                  disabled={aereoManual}
+                  className="h-4 w-4 accent-[#0A2540]"
+                />
+                Passageiros têm visto americano válido
+              </label>
+              <span className="mt-1 block text-[11px] text-black/60">
+                {aereoManual
+                  ? "Valor manual — o desconto não se aplica"
+                  : `Com visto: conexões pelos EUA, tarifa internacional ${Math.round(DESCONTO_AEREO_VISTO_EUA * 100)}% mais barata (origem e bagagem não entram).`}
+              </span>
             </div>
           )}
 

@@ -41,7 +41,7 @@ import {
   GORJETA_GUIA_USD_PAX_DIA,
   PRECO_CAMBIO_BRASIL,
 } from "../components/CustomPackageCard";
-import { precoAereoEconomyBRL } from "../lib/precosPacote";
+import { DESCONTO_AEREO_VISTO_EUA, fatorAereoVisto, precoAereoEconomyBRL } from "../lib/precosPacote";
 import { MotoristaPrivadoPicker } from "../components/MotoristaPrivadoPicker";
 import {
   SELECAO_MOTORISTA_VAZIA,
@@ -166,11 +166,12 @@ function precoAereoCalc(
   cambioCotacao: number,
   ajustePorPessoa = 0,
   temporada?: TemporadaKey,
+  fator = 1,
 ) {
   const ajuste = Math.round(ajustePorPessoa * pessoas);
-  if (classe === "First Class") return Math.round(PRECO_AEREO_FIRST_USD * cambioCotacao * pessoas) + ajuste;
-  if (classe === "Business") return Math.round(PRECO_AEREO_BUSINESS_USD * cambioCotacao * pessoas) + ajuste;
-  return precoAereoEconomyBRL(temporada) * pessoas + ajuste;
+  if (classe === "First Class") return Math.round(PRECO_AEREO_FIRST_USD * fator * cambioCotacao * pessoas) + ajuste;
+  if (classe === "Business") return Math.round(PRECO_AEREO_BUSINESS_USD * fator * cambioCotacao * pessoas) + ajuste;
+  return Math.round(precoAereoEconomyBRL(temporada) * fator * pessoas) + ajuste;
 }
 
 function multiplicadorTemporadaCidades(cidades: DestinoKey[], temporada: TemporadaKey) {
@@ -381,6 +382,7 @@ function simular(params: {
   comCafe: boolean;
   temporada: TemporadaKey;
   ajusteAereoPorPessoa: number;
+  temVistoEUA: boolean;
   perfil: PerfilViajanteKey;
 }): Resultado {
   const { orcamento, dias, pessoas, tipoQuarto, cidades, cambioCotacao } = params;
@@ -391,9 +393,10 @@ function simular(params: {
   const roteiro = calcularFeePlanejamento(precoRoteiro(dias), params.perfil, cidades.length);
   const seguro = params.precoSeguro;
   const ajusteAereo = params.ajusteAereoPorPessoa;
+  const fatorAereo = fatorAereoVisto(params.temVistoEUA);
   const indiceHotelMax = CATEGORIAS_HOTEL.indexOf(params.hotelMax);
   const indiceClasseMax = CLASSES_AEREO.indexOf(params.classeMax);
-  const aereoEconomy = precoAereoCalc("Economy", pessoas, cambioCotacao, ajusteAereo, params.temporada);
+  const aereoEconomy = precoAereoCalc("Economy", pessoas, cambioCotacao, ajusteAereo, params.temporada, fatorAereo);
 
   function categoriaPara(multTemp: number): CategoriaHotel {
     let escolhida: CategoriaHotel = CATEGORIAS_HOTEL[0];
@@ -424,7 +427,7 @@ function simular(params: {
   let classeAereo: ClasseAereo = CLASSES_AEREO[0];
   for (const classe of CLASSES_AEREO) {
     if (CLASSES_AEREO.indexOf(classe) > indiceClasseMax) break;
-    const aereo = precoAereoCalc(classe, pessoas, cambioCotacao, ajusteAereo, params.temporada);
+    const aereo = precoAereoCalc(classe, pessoas, cambioCotacao, ajusteAereo, params.temporada, fatorAereo);
     if (roteiro + seguro + extrasTotal + hotelEscolhido + precoCafe + aereo <= orcamento) {
       classeAereo = classe;
     } else {
@@ -432,7 +435,7 @@ function simular(params: {
     }
   }
 
-  const aereoEscolhido = precoAereoCalc(classeAereo, pessoas, cambioCotacao, ajusteAereo, params.temporada);
+  const aereoEscolhido = precoAereoCalc(classeAereo, pessoas, cambioCotacao, ajusteAereo, params.temporada, fatorAereo);
   const total = roteiro + seguro + extrasTotal + hotelEscolhido + precoCafe + aereoEscolhido;
 
   return {
@@ -583,6 +586,7 @@ export default function SimuladorViagem({ modo = "simulador" }: { modo?: "simula
   const [mesEstimado, setMesEstimado] = useState<number | null>(null);
   const [origemVoo, setOrigemVoo] = useState<OrigemVooKey>("saoPaulo");
   const [bagagem, setBagagem] = useState<BagagemKey>("uma");
+  const [temVistoEUA, setTemVistoEUA] = useState(false);
   const ajusteOrigem = ORIGENS_VOO.find((o) => o.key === origemVoo)?.ajusteBRL ?? 0;
   const ajusteBagagem = BAGAGEM_OPCOES.find((b) => b.key === bagagem)?.ajusteBRL ?? 0;
   const [idades, setIdades] = useState<number[]>([]);
@@ -706,6 +710,7 @@ export default function SimuladorViagem({ modo = "simulador" }: { modo?: "simula
     comCafe,
     temporada,
     ajusteAereoPorPessoa: ajusteOrigem + ajusteBagagem,
+    temVistoEUA,
     perfil: perfilViajante,
   });
 
@@ -778,6 +783,7 @@ export default function SimuladorViagem({ modo = "simulador" }: { modo?: "simula
       comCafe,
       temporada,
       ajusteAereoPorPessoa: ajusteOrigem + ajusteBagagem,
+      temVistoEUA,
       perfil: perfilViajante,
     });
     setResultado(resultadoCalculado);
@@ -813,6 +819,7 @@ export default function SimuladorViagem({ modo = "simulador" }: { modo?: "simula
           temporada: TEMPORADAS.find((t) => t.key === temporada)?.nome ?? temporada,
           origemVoo: ORIGENS_VOO.find((o) => o.key === origemVoo)?.nome ?? origemVoo,
           bagagem: BAGAGEM_OPCOES.find((b) => b.key === bagagem)?.nome ?? bagagem,
+          vistoEUA: temVistoEUA,
           extras: resultadoCalculado.extras,
           interesses: SERVICOS_PUBLICOS.filter((sv) => sv.sobConsulta && servicos.has(sv.key)).map((sv) => sv.nome),
         }),
@@ -1314,6 +1321,33 @@ export default function SimuladorViagem({ modo = "simulador" }: { modo?: "simula
                       : `Ajuste estimado de +${formatBRL(ajusteBagagem)}/pessoa (taxa de mala extra) — confirmamos o valor exato com a companhia aérea.`}
                   </span>
                 </label>
+              </div>
+              <div className="mt-3">
+                <span className="mb-1 block text-[10px] uppercase tracking-wide text-black/60">Todos os passageiros têm visto americano válido?</span>
+                <div role="radiogroup" aria-label="Visto americano" className="flex gap-1.5">
+                  {[
+                    { v: true, nome: "Sim" },
+                    { v: false, nome: "Não" },
+                  ].map((o) => (
+                    <button
+                      key={o.nome}
+                      type="button"
+                      role="radio"
+                      aria-checked={temVistoEUA === o.v}
+                      onClick={() => setTemVistoEUA(o.v)}
+                      className={`rounded-full border px-4 py-1.5 text-xs transition ${
+                        temVistoEUA === o.v ? "border-[#0A2540] bg-[#0A2540] font-semibold text-white" : "border-black/15 text-black/70 hover:border-black/35"
+                      }`}
+                    >
+                      {o.nome}
+                    </button>
+                  ))}
+                </div>
+                <span className="mt-1 block text-[11px] text-black/60">
+                  {temVistoEUA
+                    ? `Com visto americano dá para cotar conexões pelos EUA — passagem cerca de ${Math.round(DESCONTO_AEREO_VISTO_EUA * 100)}% mais barata.`
+                    : "Sem visto americano, cotamos só rotas que não passam pelos EUA."}
+                </span>
               </div>
             </div>
 

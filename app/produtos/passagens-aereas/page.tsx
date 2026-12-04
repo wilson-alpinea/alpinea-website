@@ -26,7 +26,7 @@ import {
   PRECO_AEREO_BUSINESS_USD,
   PRECO_AEREO_FIRST_USD,
 } from "../../components/CustomPackageCard";
-import { precoAereoEconomyBRL } from "../../lib/precosPacote";
+import { fatorAereoVisto, precoAereoEconomyBRL } from "../../lib/precosPacote";
 import { MES_PARA_TEMPORADA } from "../../lib/calculadoraCatalogoPublico";
 import { DIFERENCIAIS_AEREO } from "../../lib/diferenciaisAereo";
 import { TERMOS_PDF_PASSAGENS, TERMOS_VERSAO_PASSAGENS, TextoTermosPassagens } from "./TermosPassagens";
@@ -348,7 +348,9 @@ export default function PassagensAereasPage() {
           : PRECO_AEREO_FIRST_USD;
   const ufBrasil = origem === "OUTRA" ? ufOutra : ORIGENS.find((o) => o.id === origem)?.uf ?? "";
   const adicionalUSD = adicionalDomesticoUSD(ufBrasil, temVolta);
-  const precoCabineUSD = (c: Cabine) => referenciaUSD(c) + adicionalUSD;
+  // Visto americano (Wilson, 04/dez/2026): todos com visto → tarifa internacional 15% mais barata.
+  const fatorVisto = fatorAereoVisto(vistoEUA === "todos");
+  const precoCabineUSD = (c: Cabine) => referenciaUSD(c) * fatorVisto + adicionalUSD;
   const porPassageiroUSD = cabine ? precoCabineUSD(cabine) : 0;
   const totalUSD = porPassageiroUSD * passageirosPagantes;
   const totalBRL = totalUSD * cambioCotacao;

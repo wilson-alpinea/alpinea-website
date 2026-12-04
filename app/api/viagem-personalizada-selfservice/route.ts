@@ -96,6 +96,7 @@ export async function POST(req: Request) {
     const temporada = String(body.temporada || "").trim().slice(0, 80);
     const origemVoo = String(body.origemVoo || "").trim().slice(0, 80);
     const bagagem = String(body.bagagem || "").trim().slice(0, 80);
+    const vistoEUA = typeof body.vistoEUA === "boolean" ? body.vistoEUA : null;
     const idades: number[] = Array.isArray(body.idades)
       ? body.idades.map(Number).filter((n: number) => Number.isFinite(n) && n >= 0 && n <= 120).slice(0, 12)
       : [];
@@ -131,6 +132,7 @@ export async function POST(req: Request) {
       ["Temporada", temporada || "Não informado"],
       ["Origem do voo", origemVoo || "Não informado"],
       ["Bagagem", bagagem || "Não informado"],
+      ["Visto americano", vistoEUA === null ? "Não informado" : vistoEUA ? "Sim (passagem com desconto)" : "Não"],
       ["Idades dos passageiros", idades.length ? idades.join(", ") : "Não informado"],
       [
         "Itens adicionais escolhidos",

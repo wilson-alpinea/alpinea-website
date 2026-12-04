@@ -125,6 +125,7 @@ const FIXOS: Record<string, Fixo> = {
   // Aéreo
   "aereo.economyCustoBRL": { grupo: "aereo", secao: "Aéreo internacional (por pessoa)", rotulo: "Economy (custo)", unidade: "BRL", aplica: "padrao" },
   "aereo.economySakuraCustoBRL": { grupo: "aereo", secao: "Aéreo internacional (por pessoa)", rotulo: "Economy — temporada Sakura, mar/abr (custo)", unidade: "BRL", aplica: "padrao" },
+  "aereo.descontoVistoEUA": { grupo: "aereo", secao: "Ajustes", rotulo: "Desconto quando o passageiro tem visto americano", unidade: "fracao", nota: "Sobre a tarifa internacional (todas as classes). Origem e bagagem não entram." },
   "aereo.premiumEconomyCustoUSD": { grupo: "aereo", secao: "Aéreo internacional (por pessoa)", rotulo: "Premium Economy (custo)", unidade: "USD", aplica: "padrao" },
   "aereo.businessCustoUSD": { grupo: "aereo", secao: "Aéreo internacional (por pessoa)", rotulo: "Business (custo)", unidade: "USD", aplica: "padrao" },
   "aereo.firstCustoUSD": { grupo: "aereo", secao: "Aéreo internacional (por pessoa)", rotulo: "First Class (custo — só imposto, sem margem)", unidade: "USD", aplica: "imposto" },
