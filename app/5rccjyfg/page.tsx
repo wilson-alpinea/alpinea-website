@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { interCrm } from "@/lib/crm/fonte";
-import { ApprovalPanel, PassagemAereaSecao } from "./ApprovalPanel";
+import { ApprovalPanel, PassagemAereaSecao, ServicosContratadosSecao } from "./ApprovalPanel";
 
 // Roteiro personalizado — Japão, 21/abr a 02/mai/2027, 4 adultos (Wilson,
 // 26/nov/2026). Conteúdo da planilha "Roteiro_Japao_2027_vr_2", na
@@ -286,6 +286,8 @@ export default function AprovacaoRoteiroPage() {
             </div>
 
             <PassagemAereaSecao />
+
+            <ServicosContratadosSecao />
 
             {MOSTRAR_PERFIL && (
             <div className="mt-8">

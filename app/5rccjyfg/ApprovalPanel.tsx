@@ -637,7 +637,7 @@ const P_GINZA_ODAIBA: Period = {
       itens: [
         "Caminhe até a Estação Shimbashi (~10 min) ou pegue um táxi curto.",
         "Yurikamome até Odaiba-kaihinkoen (~15 min): o trem é automático, sem condutor, e cruza a Rainbow Bridge — sentem no vagão da frente.",
-        "Volta ao hotel: táxi (~20 min) ou Rinkai Line de Tokyo Teleport até Osaki e JR Yamanote até Shinagawa (2 estações).",
+        "Volta ao hotel: Rinkai Line de Tokyo Teleport direto até Osaki, sem baldeação (~15 min) — o hotel fica a ~4 min a pé da estação. Ou táxi (~20 min).",
       ],
     },
   ],
@@ -824,7 +824,7 @@ const P_OSAKA_MINAMI: Period = {
   atracaoPrincipal: "Kuromon, Dotonbori e Shinsaibashi",
   atracaoPrincipalImagem: "/images/osaka6-dotombori.webp",
   detalhesPraticos: [
-    { label: "Distância do hotel", valor: "Kuromon ~11 min a pé · Dotonbori ~15 min a pé" },
+    { label: "Distância do hotel", valor: "Dotonbori ~10 min a pé · Kuromon ~20 min a pé ou ~10 min de táxi" },
     { label: "Kuromon", valor: "Bancas abrem pela manhã e muitas fecham no fim da tarde" },
     {
       label: "Melhor horário",
@@ -1000,7 +1000,7 @@ const CHEGADA: DayContent = {
   date: "21 Abr",
   travel: true,
   travelNote:
-    "Embarque em São Paulo (GRU) na madrugada de 20/04, à 01:35, com chegada a Tóquio em 21/04 por volta das 17:35. Traslado do aeroporto direto ao Shinagawa Prince Hotel e descanso — sem passeios neste dia. Aeroporto de chegada (Narita ou Haneda) e conexão a confirmar com a emissão das passagens.",
+    "Embarque em São Paulo (GRU) na madrugada de 20/04, à 01:35, no voo Emirates EK 262, com conexão em Dubai e o EK 318 até o Aeroporto de Narita (NRT), com chegada em 21/04 por volta das 17:35. Traslado do aeroporto direto ao New Otani Inn Tokyo, em Osaki (check-in a partir das 14h), e descanso — sem passeios neste dia.",
 };
 
 const DAY_1: DayContent = {
@@ -1027,18 +1027,18 @@ const DAY_1: DayContent = {
     titulo: "Mapa por Horário",
     itens: [
       { horario: "08:00", evento: "Café da manhã no hotel", permanencia: "~45 min" },
-      { horario: "09:00", evento: "Saída do hotel — Estação Shinagawa, saída Takanawa (~2 min a pé)", tag: "Deslocamento" },
-      { horario: "09:10", evento: "Keikyu Line até Asakusa, sem baldeação (~25 min)", tag: "Deslocamento" },
+      { horario: "09:00", evento: "Saída do hotel — Estação Osaki (~4 min a pé) e JR Yamanote até Shinagawa (1 estação, ~3 min)", tag: "Deslocamento" },
+      { horario: "09:15", evento: "Keikyu Line de Shinagawa até Asakusa, sem baldeação (~25 min)", tag: "Deslocamento" },
       { horario: "09:40", evento: "Kaminarimon e Nakamise", permanencia: "~30 min" },
       { horario: "10:10", evento: "Templo Sensoji", destaque: true, tag: "Atração", permanencia: "~1h15" },
       { horario: "11:30", evento: "Sumida Park, à beira do rio", permanencia: "~30 min" },
       { horario: "12:30", evento: "Almoço em Asakusa", tag: "Refeição", permanencia: "~1h" },
       { horario: "13:45", evento: "Toei Asakusa Line até Oshiage (~4 min)", tag: "Deslocamento" },
       { horario: "14:30", evento: "Tokyo Skytree", destaque: true, tag: "Atração", permanencia: "~1h30" },
-      { horario: "16:30", evento: "Retorno ao hotel — Oshiage → Shinagawa (~30 min)", tag: "Deslocamento" },
+      { horario: "16:30", evento: "Retorno ao hotel — Oshiage → Shinagawa (~30 min) e JR Yamanote até Osaki (1 estação)", tag: "Deslocamento" },
       { horario: "18:30", evento: "Jantar: sushi", tag: "Refeição" },
     ],
-    nota: "Horários estimados a partir do Shinagawa Prince Hotel. Na volta, se o trem terminar em Sengakuji, troquem na mesma plataforma para seguir até Shinagawa (1 estação).",
+    nota: "Horários estimados a partir do New Otani Inn Tokyo, em Osaki. Na volta, se o trem terminar em Sengakuji, troquem na mesma plataforma para seguir até Shinagawa (1 estação).",
   },
   diaEmNumeros: {
     atracoes: "2 atrações principais",
@@ -1213,12 +1213,12 @@ const DAY_1: DayContent = {
     },
     deslocamento: {
       estacaoOrigem: {
-        nome: "Estação Shinagawa",
-        nomeJapones: "品川駅",
-        distancia: "~2 min a pé do hotel",
-        saida: "Saída Takanawa (高輪口) → catracas da Keikyu Line",
+        nome: "Estação Osaki",
+        nomeJapones: "大崎駅",
+        distancia: "~4 min a pé do hotel",
+        saida: "JR Yamanote até Shinagawa (1 estação) → catracas de baldeação para a Keikyu Line",
       },
-      linha: { codigo: "KK", nome: "Keikyu Line → Toei Asakusa Line", cor: "#00A3D9" },
+      linha: { codigo: "KK", nome: "JR Yamanote → Keikyu Line → Toei Asakusa Line", cor: "#00A3D9" },
       estacaoDestino: {
         nome: "Estação Asakusa",
         nomeJapones: "浅草駅",
@@ -1228,18 +1228,19 @@ const DAY_1: DayContent = {
       opcoes: [
         {
           meio: "Trem",
-          tempo: "≈25 min",
+          tempo: "≈35 min",
           Icon: IconMetro,
           recomendado: true,
           detalhes: [
-            "Na Estação Shinagawa, embarque na Keikyu Line em um trem com destino Oshiage, Aoto ou Narita Airport: ele segue direto pela Toei Asakusa Line até Asakusa, sem baldeação.",
+            "Na Estação Osaki, peguem a JR Yamanote sentido Shinagawa/Tokyo e desçam na estação seguinte, Shinagawa (~3 min).",
+            "Na Estação Shinagawa, troquem pelas catracas de baldeação e embarquem na Keikyu Line em um trem com destino Oshiage, Aoto ou Narita Airport: ele segue direto pela Toei Asakusa Line até Asakusa, sem baldeação.",
             "Se o trem indicar Sengakuji como destino final, desça lá e troque na mesma plataforma para o próximo trem rumo a Asakusa.",
-            "Tarifa ≈¥400 por pessoa com cartão Suica/Pasmo.",
+            "Tarifa ≈¥550 por pessoa com cartão Suica/Pasmo (JR + Keikyu/Toei).",
           ],
         },
         {
           meio: "Táxi",
-          tempo: "≈35–45 min",
+          tempo: "≈40–50 min",
           Icon: IconCar,
           detalhes: [
             "Porta a porta, sem escadas — para 4 pessoas cabe um táxi grande (peçam um \"jumbo taxi\" ou dois táxis comuns).",
@@ -1742,7 +1743,7 @@ const DAY_2: DayContent = {
   resumoDia: {
     passos: [
       { titulo: "Café da Manhã", horario: "08:00", foto: "/images/icone-gastronomia.webp" },
-      { titulo: "Saída do Hotel", horario: "09:00", foto: "/images/icone-hotel2.webp" },
+      { titulo: "Saída do Hotel", horario: "08:50", foto: "/images/icone-hotel2.webp" },
       { titulo: "Palácio Imperial", horario: "09:30", foto: "/images/imperial-palace-muralhas.webp" },
       { titulo: "Ginza", horario: "11:15", foto: "/images/dia2-ginza.webp" },
       { titulo: "Almoço em Ginza", horario: "12:45", foto: "/images/icone-gastronomia.webp" },
@@ -1754,7 +1755,7 @@ const DAY_2: DayContent = {
     titulo: "Mapa por Horário",
     itens: [
       { horario: "08:00", evento: "Café da manhã no hotel", permanencia: "~45 min" },
-      { horario: "09:00", evento: "JR Yamanote ou Keihin-Tohoku de Shinagawa até Tokyo (~11 min, sem baldeação)", tag: "Deslocamento" },
+      { horario: "08:50", evento: "JR Yamanote de Osaki até Tokyo (~18 min, sem baldeação)", tag: "Deslocamento" },
       { horario: "09:15", evento: "Caminhada pela avenida Gyoko-dori até a Praça do Palácio (~15 min)", tag: "Deslocamento" },
       { horario: "09:30", evento: "Palácio Imperial — Kokyo Gaien e Ponte Nijubashi", destaque: true, tag: "Atração", permanencia: "~1h15" },
       { horario: "10:45", evento: "Táxi curto ou caminhada até Ginza (~20 min)", tag: "Deslocamento" },
@@ -1762,10 +1763,10 @@ const DAY_2: DayContent = {
       { horario: "12:45", evento: "Almoço em Ginza", tag: "Refeição", permanencia: "~1h15" },
       { horario: "14:15", evento: "Yurikamome de Shimbashi até Odaiba-kaihinkoen (~15 min)", tag: "Deslocamento" },
       { horario: "14:45", evento: "Odaiba — orla, Rainbow Bridge e DiverCity", destaque: true, tag: "Atração", permanencia: "~2h" },
-      { horario: "17:00", evento: "Retorno ao hotel de táxi (~20 min)", tag: "Deslocamento" },
+      { horario: "17:00", evento: "Retorno ao hotel: Rinkai Line direto até Osaki (~15 min) ou táxi (~20 min)", tag: "Deslocamento" },
       { horario: "18:30", evento: "Jantar: teppanyaki", tag: "Refeição" },
     ],
-    nota: "Horários estimados a partir do Shinagawa Prince Hotel. Sexta-feira: o fechamento da avenida Chuo-dori para pedestres, em Ginza, só acontece nos fins de semana.",
+    nota: "Horários estimados a partir do New Otani Inn Tokyo. Sexta-feira: o fechamento da avenida Chuo-dori para pedestres, em Ginza, só acontece nos fins de semana. Na Estação Tokyo, aproveitem para trocar o documento do JR Pass pelo passe no balcão JR, informando 26/04 como data de início.",
   },
   manha: P_KOKYO,
   tarde: P_GINZA_ODAIBA,
@@ -1792,7 +1793,7 @@ const DAY_3: DayContent = {
   gradeHorarios: {
     titulo: "Mapa por Horário",
     itens: [
-      { horario: "09:30", evento: "JR Yamanote de Shinagawa até Shibuya (~13 min, sem baldeação)", tag: "Deslocamento" },
+      { horario: "09:30", evento: "JR Yamanote de Osaki até Shibuya (~10 min, sem baldeação)", tag: "Deslocamento" },
       { horario: "10:00", evento: "Estátua do Hachiko e cruzamento de Shibuya", permanencia: "~30 min" },
       { horario: "10:30", evento: "Shibuya Sky (ingresso com horário marcado)", destaque: true, tag: "Atração", permanencia: "~1h" },
       { horario: "12:00", evento: "Almoço no Shibuya Scramble Square ou arredores", tag: "Refeição", permanencia: "~1h" },
@@ -1810,13 +1811,13 @@ const DAY_4: DayContent = {
   hotel: "Tokyo",
   contexto: [
     "Dia livre, para descansar e aproveitar Tóquio no ritmo do grupo.",
-    "Perto do hotel: o aquário Maxell Aqua Park, dentro do próprio complexo do Shinagawa Prince, e o Templo Sengakuji, ligado à história dos 47 rōnin, a ~10 min a pé.",
+    "Perto do hotel: a margem do Rio Meguro, a 1 minuto a pé, boa para uma caminhada, e os restaurantes e lojas em volta da Estação Osaki. De Osaki, a JR Yamanote leva a Shibuya, Ebisu ou Shinagawa em poucos minutos.",
   ],
   alerta: {
     titulo: "Despachar as malas para Kyoto (Takkyubin)",
     horario: "Até o fim da tarde",
     mensagem:
-      "Entreguem as malas no balcão de bagagens do hotel para que cheguem ao Nishiyama Ryokan em 26/04. No dia seguinte vocês viajam de ônibus e trem-bala com parada no Fuji — levem só uma bolsa leve, com o necessário para a primeira noite em Kyoto.",
+      "Entreguem as malas na recepção do hotel para que cheguem ao Ryokan Tazuru, em Kyoto, em 26/04. No dia seguinte vocês viajam de ônibus e trem-bala com parada no Fuji — levem só uma bolsa leve, com o necessário para a primeira noite em Kyoto.",
   },
 };
 
@@ -1826,12 +1827,13 @@ const DAY_5: DayContent = {
   date: "26 Abr",
   hotel: "Kyoto",
   contexto: [
-    "Dia de viagem, com parada no Monte Fuji. Saída cedo de ônibus de Shinagawa direto para o Lago Kawaguchi, cerca de 1 hora para ver o Fuji e o lago, e depois ônibus até Mishima, onde o grupo pega o trem-bala para Kyoto.",
-    "As malas seguem por Takkyubin desde a véspera. Chegada a Kyoto no meio da tarde, check-in no Nishiyama Ryokan a partir das 16h e tarde livre.",
+    "Dia de viagem, com parada no Monte Fuji. Saída cedo de ônibus da Estação Shinagawa (1 estação de trem a partir de Osaki) direto para o Lago Kawaguchi, cerca de 1 hora para ver o Fuji e o lago, e depois ônibus até Mishima, onde o grupo pega o trem-bala para Kyoto.",
+    "As malas seguem por Takkyubin desde a véspera. Chegada a Kyoto no meio da tarde, check-in no Ryokan Tazuru (a partir das 15h) e tarde livre.",
+    "Dia de ativar o JR Pass: a partir de hoje, os 7 dias cobrem o Shinkansen até Kyoto, o trem para Osaka, o bate-volta a Nara e o trem para o aeroporto em 02/05.",
   ],
   resumoDia: {
     passos: [
-      { titulo: "Saída do Hotel", horario: "07:15", foto: "/images/icone-hotel2.webp" },
+      { titulo: "Saída do Hotel", horario: "07:00", foto: "/images/icone-hotel2.webp" },
       { titulo: "Ônibus até Kawaguchiko", horario: "07:30", foto: "/images/icone-onibus.webp" },
       { titulo: "Monte Fuji e Lago", horario: "09:45", foto: "/images/fuji.webp" },
       { titulo: "Ônibus até Mishima", horario: "11:20", foto: "/images/icone-onibus.webp" },
@@ -1841,9 +1843,9 @@ const DAY_5: DayContent = {
   },
   transporte: {
     linha: "Ônibus rodoviário + Shinkansen",
-    tempo: "~8h de Shinagawa ao ryokan, incluindo a parada no Fuji",
+    tempo: "~8h do hotel ao ryokan, incluindo a parada no Fuji",
     recomendacao:
-      "O ônibus para o Fuji sai do terminal do lado leste (Konan) da Estação Shinagawa. O hotel fica do lado oeste (Takanawa): é preciso atravessar a estação por dentro — saiam às 07:15 para chegar com folga.",
+      "O ônibus para o Fuji sai do terminal do lado leste (Konan) da Estação Shinagawa. Do hotel, caminhem até a Estação Osaki (~4 min), peguem a JR Yamanote até Shinagawa (1 estação, ~3 min) e saiam pela saída Konan — saiam do hotel às 07:00 para chegar com folga.",
     tabelasHorarios: [
       {
         titulo: "Trechos do dia",
@@ -1852,8 +1854,8 @@ const DAY_5: DayContent = {
           ["07:30 → 09:35", "Shinagawa → Estação Kawaguchiko", "Ônibus rodoviário", "~2h · ¥2.300 · assento reservado"],
           ["09:45 → 10:50", "Lago Kawaguchi e Monte Fuji", "Táxi", "Passeio curto pela orla"],
           ["11:20 → 12:50", "Kawaguchiko → Mishima (saída norte)", "Ônibus Mishima–Kawaguchiko Liner", "~1h30 · ¥2.500 · assento reservado"],
-          ["~13:30 → ~15:30", "Mishima → Kyoto", "Shinkansen", "~2h · horário definido após a reserva do ônibus"],
-          ["~15:45", "Estação Kyoto → Nishiyama Ryokan", "Táxi", "~15 min"],
+          ["~13:30 → ~15:30", "Mishima → Kyoto", "Shinkansen (Hikari ou Kodama)", "~2h · coberto pelo JR Pass · reservem os assentos (grátis)"],
+          ["~15:45", "Estação Kyoto → Ryokan Tazuru", "Táxi", "~10–15 min"],
         ],
         nota: "Tarifas de 2026. A grade de abril/2027 e as reservas dos assentos serão confirmadas antes da viagem. Com trânsito na serra, o ônibus pode atrasar — por isso a folga antes do Shinkansen.",
       },
@@ -1884,7 +1886,7 @@ const DAY_6: DayContent = {
   gradeHorarios: {
     titulo: "Mapa por Horário",
     itens: [
-      { horario: "08:30", evento: "Táxi do ryokan até o Kinkaku-ji (~25 min)", tag: "Deslocamento" },
+      { horario: "08:30", evento: "Táxi do ryokan até o Kinkaku-ji (~30 min)", tag: "Deslocamento" },
       { horario: "09:00", evento: "Kinkaku-ji, na abertura", destaque: true, tag: "Atração", permanencia: "~1h" },
       { horario: "10:15", evento: "Táxi até o Castelo Nijo (~15 min)", tag: "Deslocamento" },
       { horario: "10:30", evento: "Castelo Nijo e Palácio Ninomaru", destaque: true, tag: "Atração", permanencia: "~1h" },
@@ -2121,13 +2123,13 @@ const DAY_7: DayContent = {
   gradeHorarios: {
     titulo: "Mapa por Horário",
     itens: [
-      { horario: "08:30", evento: "Táxi do ryokan até o Kiyomizu-dera, pela Chawan-zaka (~20 min)", tag: "Deslocamento" },
+      { horario: "08:30", evento: "Táxi do ryokan até o Kiyomizu-dera, pela Chawan-zaka (~10–15 min)", tag: "Deslocamento" },
       { horario: "09:00", evento: "Templo Kiyomizu-dera", destaque: true, tag: "Atração", permanencia: "~1h15" },
       { horario: "10:20", evento: "Descida por Sannenzaka e Ninenzaka", permanencia: "~25 min" },
       { horario: "11:30", evento: "Santuário Yasaka", permanencia: "~30 min" },
       { horario: "12:30", evento: "Almoço na região de Higashiyama", tag: "Refeição", permanencia: "~1h30" },
       { horario: "14:15", evento: "Parque Maruyama e Gion", destaque: true, tag: "Atração", permanencia: "~2h45" },
-      { horario: "17:00", evento: "Retorno ao ryokan de táxi (~10 min)", tag: "Deslocamento" },
+      { horario: "17:00", evento: "Retorno ao ryokan a pé (~15 min) ou de táxi (~5 min)", tag: "Deslocamento" },
     ],
   },
   manha: {
@@ -2192,7 +2194,7 @@ const DAY_7: DayContent = {
         "Aqui eu não criaria uma lista rígida de lugares que precisam ser \"completados\". Explore. Essa é uma das regiões de Kyoto em que sair um pouco do roteiro pode ser mais interessante do que simplesmente correr de atração em atração.",
         "Termine o dia próximo ao Rio Kamo: conforme o final da tarde se aproxima, vá gradualmente em direção ao rio. Do outro lado você volta a encontrar uma Kyoto muito mais comercial e urbana, com lojas, restaurantes e algumas das principais áreas de entretenimento da cidade. Próximo dali fica também Pontocho, uma das vielas mais conhecidas de Kyoto, repleta de pequenos restaurantes e bares.",
         "Minha recomendação é não encerrar o dia cedo demais. Espere anoitecer — a atmosfera ao redor do Kamo muda bastante quando as luzes dos restaurantes começam a aparecer. Dependendo da época do ano, você verá pessoas sentadas às margens do rio, casais caminhando e restaurantes funcionando nas construções tradicionais ao redor de Pontocho.",
-        "E para jantar? Aproveite que já está na região de Gion, Pontocho e Kawaramachi e jante por ali, onde existem inúmeras opções de restaurantes. O ryokan fica a ~10 min de táxi.",
+        "E para jantar? Aproveite que já está na região de Gion, Pontocho e Kawaramachi e jante por ali, onde existem inúmeras opções de restaurantes. O ryokan fica a ~10–15 min a pé ou ~5 min de táxi.",
         "Amanhã é dia de mudança para Osaka, com check-out pela manhã — vale terminar a noite com calma.",
       ],
     },
@@ -2382,7 +2384,7 @@ const DAY_7: DayContent = {
       },
       {
         titulo: "Como voltar para o hotel à noite?",
-        resposta: "De táxi: de Gion ou Pontocho até o Nishiyama Ryokan são ~10 min (~2 km). Há pontos de táxi na avenida Shijo e na Kawaramachi.",
+        resposta: "A pé: de Gion ou Pontocho até o Ryokan Tazuru são ~10–15 min, descendo pela Kiyamachi, à beira do canal. De táxi, ~5 min — há pontos de táxi na avenida Shijo e na Kawaramachi.",
       },
     ],
     pois: [
@@ -2515,15 +2517,15 @@ const DAY_8: DayContent = {
   gradeHorarios: {
     titulo: "Mapa por Horário",
     itens: [
-      { horario: "08:30", evento: "Check-out e táxi até a Estação Kyoto (~15 min)", tag: "Deslocamento" },
-      { horario: "09:00", evento: "JR Special Rapid de Kyoto até Osaka (~30 min, sem baldeação)", tag: "Deslocamento" },
+      { horario: "08:30", evento: "Check-out e táxi até a Estação Kyoto (~10–15 min)", tag: "Deslocamento" },
+      { horario: "09:00", evento: "JR Special Rapid de Kyoto até Osaka (~30 min, sem baldeação) — coberto pelo JR Pass", tag: "Deslocamento" },
       { horario: "09:45", evento: "Táxi da Estação Osaka até o hotel (~20 min) — malas na recepção", tag: "Deslocamento" },
-      { horario: "11:30", evento: "Mercado Kuromon (~11 min a pé do hotel)", destaque: true, tag: "Atração", permanencia: "~1h" },
+      { horario: "11:30", evento: "Mercado Kuromon (~10 min de táxi ou ~20 min a pé do hotel)", destaque: true, tag: "Atração", permanencia: "~1h" },
       { horario: "13:00", evento: "Dotonbori e Hozenji Yokocho", destaque: true, tag: "Atração", permanencia: "~2h30" },
       { horario: "16:00", evento: "Shinsaibashi-suji e jantar", tag: "Refeição", permanencia: "~2h" },
       { horario: "18:00", evento: "Retorno ao hotel a pé ou de táxi curto", tag: "Deslocamento" },
     ],
-    nota: "Check-in no Hotel Keihan Namba Grande a partir das 15h; antes disso, a recepção guarda as malas.",
+    nota: "Check-in no Hotel Monterey Grasmere Osaka a partir das 15h (o hotel não faz check-in antecipado); antes disso, a recepção guarda as malas.",
   },
   alerta: {
     titulo: "Feriado nacional — Dia de Showa",
@@ -2558,12 +2560,12 @@ const DAY_9: DayContent = {
     linha: "JR Yamatoji Rapid — JR Namba → JR Nara",
     tempo: "~45 min, sem baldeação + ônibus circular (~10 min)",
     recomendacao:
-      "Da saída leste da Estação JR Nara, ponto de ônibus nº 2: linha circular interna, sentido horário (Linha 2), ~10 min, ¥250. Alternativa: Kintetsu Line de Osaka-Namba até Kintetsu-Nara (~40 min) — a estação fica a ~5 min a pé do parque, sem precisar de ônibus.",
+      "A Estação JR Namba fica no próprio prédio do hotel, e o trem é coberto pelo JR Pass. Da saída leste da Estação JR Nara, ponto de ônibus nº 2: linha circular interna, sentido horário (Linha 2), ~10 min, ¥250. Alternativa: Kintetsu Line de Osaka-Namba até Kintetsu-Nara (~40 min) — a estação fica a ~5 min a pé do parque, sem precisar de ônibus.",
   },
   gradeHorarios: {
     titulo: "Mapa por Horário",
     itens: [
-      { horario: "08:30", evento: "Táxi curto ou caminhada até a Estação JR Namba (~10 min)", tag: "Deslocamento" },
+      { horario: "08:30", evento: "Estação JR Namba, conectada ao prédio do hotel (~3 min a pé)", tag: "Deslocamento" },
       { horario: "08:45", evento: "JR Yamatoji Rapid até JR Nara (~45 min)", tag: "Deslocamento" },
       { horario: "09:40", evento: "Ônibus circular até o parque (~10 min)", tag: "Deslocamento" },
       { horario: "10:00", evento: "Parque de Nara e os cervos", permanencia: "~30 min" },
@@ -2616,7 +2618,7 @@ const PARTIDA: DayContent = {
   date: "02 Mai",
   travel: true,
   travelNote:
-    "Dia livre para últimas compras e preparativos. Check-out até as 11h — a recepção guarda as malas. Às 19:30, saída para o Aeroporto de Kansai (KIX): o trem Nankai Rapi:t parte da Estação Namba, a ~6 min a pé do hotel, mas com as malas o transfer ou táxi é mais confortável. Horário do voo a confirmar com a emissão das passagens.",
+    "Dia livre para últimas compras e preparativos. Check-out até as 11h — a recepção guarda as malas. Às 19:30, saída para o Aeroporto de Kansai (KIX): o ônibus do aeroporto (Airport Limousine) sai do terminal OCAT, no próprio prédio do hotel (~50 min), sem precisar levar as malas pela rua. Outra opção, coberta pelo JR Pass: JR de Namba até Tennoji e trem expresso Haruka até o aeroporto. Voo Emirates EK 317 para Dubai na noite de 02/05 e EK 261 até São Paulo em 03/05.",
 };
 
 // Dia da semana de cada data do roteiro (21/abr–02/mai de 2027), exibido
@@ -3958,26 +3960,48 @@ function InlineAlert({ text }: { text: string }) {
 // =============================================================================
 
 
-// Passagem ainda não emitida (planilha de 26/nov/2026): só os horários
-// previstos. Quando emitir, trocar por segmentos completos (voo, terminal,
-// conexão), no mesmo formato do roteiro app/rf3vk8mp.
+// Passagem emitida — Emirates, classe econômica, Airbus A380 (marcação de
+// assentos Ajisai de 02/dez/2026). Horários: os da planilha (ida 01:35 →
+// 17:35); os demais ficam no bilhete. Localizadores e nº do bilhete não
+// aparecem no painel — ficam só no documento da Emirates.
+type PassagemVoo = { voo: string; trecho: string; data: string; hora?: string };
+
 const PASSAGEM_DIRECOES: {
   label: "IDA" | "VOLTA";
   periodo: string;
-  trecho: string;
+  voos: PassagemVoo[];
   notaFinal: string;
+  assentos: { nome: string; assento: string; posicao: string }[];
 }[] = [
   {
     label: "IDA",
     periodo: "20–21 Abr 2027",
-    trecho: "GRU → Tóquio · 01:35 → 17:35 (+1)",
-    notaFinal: "Aeroporto de chegada (Narita ou Haneda) e conexão a confirmar",
+    voos: [
+      { voo: "EK 262", trecho: "GRU → DXB", data: "20/04", hora: "saída 01:35" },
+      { voo: "EK 318", trecho: "DXB → NRT", data: "21/04", hora: "chegada ~17:35" },
+    ],
+    notaFinal: "Chegada em Tóquio pelo Aeroporto de Narita (NRT), com conexão em Dubai",
+    assentos: [
+      { nome: "Maria Alice", assento: "54B", posicao: "meio" },
+      { nome: "Lourdes", assento: "54A", posicao: "janela" },
+      { nome: "Flavia", assento: "54C", posicao: "corredor" },
+      { nome: "Fabiana Mari", assento: "55A", posicao: "janela" },
+    ],
   },
   {
     label: "VOLTA",
-    periodo: "02 Mai 2027",
-    trecho: "KIX → GRU · noite",
-    notaFinal: "Saída de Osaka pelo Aeroporto de Kansai (KIX) · horário a confirmar",
+    periodo: "02–03 Mai 2027",
+    voos: [
+      { voo: "EK 317", trecho: "KIX → DXB", data: "02/05", hora: "noite" },
+      { voo: "EK 261", trecho: "DXB → GRU", data: "03/05" },
+    ],
+    notaFinal: "Saída de Osaka pelo Aeroporto de Kansai (KIX), com conexão em Dubai",
+    assentos: [
+      { nome: "Maria Alice", assento: "63B", posicao: "meio" },
+      { nome: "Lourdes", assento: "63C", posicao: "corredor" },
+      { nome: "Flavia", assento: "63A", posicao: "janela" },
+      { nome: "Fabiana Mari", assento: "64A", posicao: "janela" },
+    ],
   },
 ];
 
@@ -3989,8 +4013,28 @@ function PassagemBasicaGrade() {
           <p className="mb-2 text-[13px] font-medium text-[#626B75]">
             {direcao.label === "IDA" ? "Ida" : "Volta"} · {direcao.periodo}
           </p>
-          <p className="text-sm font-semibold text-[#20252B]">{direcao.trecho}</p>
+          <div className="space-y-1">
+            {direcao.voos.map((v) => (
+              <p key={v.voo} className="text-sm text-[#20252B]">
+                <span className="font-semibold">{v.voo}</span> · {v.trecho} · {v.data}
+                {v.hora ? ` · ${v.hora}` : ""}
+              </p>
+            ))}
+          </div>
           <p className="mt-2 text-[13px] text-[#626B75]">{direcao.notaFinal}</p>
+          <div className="mt-3 border-t border-black/[0.06] pt-3">
+            <p className="mb-1.5 text-[12px] font-medium uppercase tracking-[0.06em] text-[#8A929B]">Assentos confirmados</p>
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-1">
+              {direcao.assentos.map((a) => (
+                <li key={a.nome} className="flex items-baseline justify-between gap-2 text-[13px]">
+                  <span className="truncate text-[#20252B]">{a.nome}</span>
+                  <span className="shrink-0">
+                    <span className="font-semibold text-[#20252B]">{a.assento}</span> <span className="text-[#8A929B]">{a.posicao}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       ))}
     </div>
@@ -4000,13 +4044,65 @@ function PassagemBasicaGrade() {
 export function PassagemAereaSecao() {
   return (
     <div>
-      <div className="mt-6">
-        <p className="text-[13px] text-[#626B75]">Companhia aérea</p>
-        <p className="text-[17px] font-semibold text-[#20252B]">A confirmar</p>
+      <div className="mt-6 flex items-center gap-3">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img loading="lazy" src="/images/emirates-logo.webp" alt="Emirates" className="h-12 w-auto rounded-md object-contain" />
+        <div>
+          <p className="text-[13px] text-[#626B75]">Companhia aérea</p>
+          <p className="text-[17px] font-semibold text-[#20252B]">Emirates · classe econômica · Airbus A380</p>
+        </div>
       </div>
 
       <div className="mt-5">
         <PassagemBasicaGrade />
+      </div>
+      <p className="mt-3 text-[13px] text-[#626B75]">
+        Os mesmos assentos valem para os dois voos de cada trecho e podem ser conferidos no app ou no site da Emirates. A companhia pode trocar o assento em caso de mudança de aeronave; se isso acontecer, avisaremos vocês.
+      </p>
+    </div>
+  );
+}
+
+// Serviços já contratados com a Ajisai (recibos de 03/dez/2026).
+const SERVICOS_CONTRATADOS: { titulo: string; status: string; linhas: string[] }[] = [
+  {
+    titulo: "JR Pass · 7 dias",
+    status: "Pago",
+    linhas: [
+      "4 passes Japan Rail Pass Ordinário, físicos, de 7 dias consecutivos.",
+      "Entrega em São Paulo a partir de 13/04/2027, no endereço que vocês indicarem — dia e horário combinados pelo WhatsApp.",
+      "No Japão, troquem o documento pelo passe num balcão JR (por exemplo, na Estação Tokyo, em 23/04) e informem 26/04 como data de início: assim ele cobre de 26/04 a 02/05 — Shinkansen até Kyoto, trem para Osaka, Nara e o trem para o aeroporto.",
+      "Na imigração, passem pelo balcão para receber o carimbo de visitante temporário — os portões eletrônicos não carimbam, e o passe exige o carimbo.",
+    ],
+  },
+  {
+    titulo: "Câmbio · ¥ 930.000",
+    status: "Câmbio fechado",
+    linhas: [
+      "93 cédulas de ¥10.000, em espécie, com a cotação fixada — o valor não muda mesmo que o iene suba.",
+      "Os ienes ficam sob custódia da Ajisai e são entregues em 26/02/2027, no endereço combinado, com conferência das cédulas.",
+    ],
+  },
+];
+
+export function ServicosContratadosSecao() {
+  return (
+    <div className="mt-6">
+      <p className="text-[15px] font-semibold text-[#20252B]">Serviços contratados</p>
+      <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {SERVICOS_CONTRATADOS.map((sv) => (
+          <div key={sv.titulo} className="rounded-xl bg-[#F5F6F8] p-4">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-sm font-semibold text-[#20252B]">{sv.titulo}</p>
+              <span className="rounded-full bg-[#E8F4EE] px-2.5 py-0.5 text-[12px] font-medium text-[#28665D]">{sv.status}</span>
+            </div>
+            <ul className="mt-2 list-disc space-y-1 pl-4 text-[13px] leading-5 text-[#3D454E]">
+              {sv.linhas.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -6438,14 +6534,13 @@ function IconWhatsapp({ className }: { className?: string }) {
   );
 }
 
-// Guias de apoio — todos abertos no roteiro do cliente. Narita e Haneda
-// ficam os dois até a passagem definir o aeroporto de chegada.
+// Guias de apoio — todos abertos no roteiro do cliente. Chegada confirmada
+// por Narita (EK 318, 21/04 — dez/2026); o guia de Haneda saiu da lista.
 const INFO_CARDS: { label: string; descricao: string; Icon: (p: { className?: string }) => ReactElement; view: "narita" | "haneda" | "trem" | "onibus" | "shinkansen" | "cambio" | "costumes" | "palavras"; subLabel?: string }[] = [
-  { label: "Aeroporto de Narita", descricao: "Chegada, imigração e saída do aeroporto até o hotel.", Icon: IconPlane, view: "narita", subLabel: "Chegada a confirmar" },
-  { label: "Aeroporto de Haneda", descricao: "Chegada, imigração e saída do aeroporto até o hotel.", Icon: IconPlane, view: "haneda", subLabel: "Chegada a confirmar" },
+  { label: "Aeroporto de Narita", descricao: "Chegada, imigração e saída do aeroporto até o hotel.", Icon: IconPlane, view: "narita", subLabel: "Chegada em 21/04 · EK 318" },
   { label: "Metrô e trens", descricao: "Linhas, cartões e baldeações.", Icon: IconMetro, view: "trem" },
   { label: "Ônibus", descricao: "Como achar o ponto e a linha certos — útil em Nara.", Icon: IconBus, view: "onibus" },
-  { label: "Trem bala (Shinkansen)", descricao: "Comprar, embarcar e onde levar as malas — Mishima → Kyoto.", Icon: IconShinkansen, view: "shinkansen" },
+  { label: "Trem bala (Shinkansen)", descricao: "Reservar o assento com o JR Pass, embarcar e onde levar as malas — Mishima → Kyoto.", Icon: IconShinkansen, view: "shinkansen" },
   { label: "Câmbio", descricao: "Onde trocar dinheiro e quanto levar.", Icon: IconExchange, view: "cambio" },
   { label: "Costumes", descricao: "Etiqueta em templos, restaurantes e transporte.", Icon: IconCustoms, view: "costumes" },
   { label: "Palavras comuns", descricao: "Frases úteis com pronúncia.", Icon: IconWords, view: "palavras" },
@@ -6724,129 +6819,133 @@ type HotelInfo = {
   };
 };
 
-// Hotéis do roteiro. Dados conferidos nos sites oficiais e de reserva
-// (nov/2026). Farmácia, clínica e hospital próximos ainda não levantados —
-// não inventar: preencher só com informação verificada.
+// Hotéis do roteiro — reservas pagas, conforme os vouchers Ajisai de
+// 28/nov/2026 (Tokyo: New Otani Inn; Kyoto: Ryokan Tazuru; Osaka: Hotel
+// Monterey Grasmere). Estrutura e distâncias conferidas nos sites de reserva
+// (dez/2026). Nº de reserva fica só no voucher, não no painel.
 const HOTEIS: HotelInfo[] = [
   {
     cidade: "Tokyo",
-    nome: "Shinagawa Prince Hotel",
-    bairro: "Takanawa, Minato-ku",
-    endereco: "4-10-30 Takanawa, Minato-ku, Tokyo 108-8611",
-    enderecoJapones: "〒108-8611 東京都港区高輪4-10-30",
-    telefone: "+81 3-3440-1111",
-    site: "https://www.princehotels.com/shinagawa/",
-    checkin: "A partir das 15h00",
+    nome: "New Otani Inn Tokyo",
+    bairro: "Osaki, Shinagawa-ku",
+    endereco: "1-6-2 Osaki, Shinagawa-ku, Tokyo 141-0032",
+    enderecoJapones: "〒141-0032 東京都品川区大崎1-6-2",
+    checkin: "A partir das 14h00",
     checkout: "Até às 11h00",
     estrutura: [
       { label: "Wi-Fi grátis", Icon: IconWifi },
-      { label: "Recepção 24h", Icon: IconClock },
-      { label: "Restaurantes, café e food court no complexo", Icon: IconFork },
-      { label: "Aquário Maxell Aqua Park dentro do complexo", Icon: IconStore },
+      { label: "Café da manhã incluído", Icon: IconFork },
+      { label: "Restaurante e bar", Icon: IconFork },
       { label: "Guarda-volumes", Icon: IconSuitcase },
-      { label: "Envio de malas (Takkyubin) — usado em 25/04 para Kyoto", Icon: IconBox },
+      { label: "Envio de malas (Takkyubin) pela recepção — usado em 25/04 para Kyoto", Icon: IconBox },
     ],
     essenciais: [
       {
         label: "Estação",
-        nome: "Shinagawa (JR, Keikyu e Shinkansen)",
-        detalhe: "~2 min a pé, pela saída Takanawa",
+        nome: "Osaki (JR Yamanote, Saikyo e Rinkai)",
+        detalhe: "~4 min a pé",
         Icon: IconMetro,
       },
       {
-        label: "Ônibus para o Fuji",
-        nome: "Terminal de ônibus do lado leste (Konan)",
-        detalhe: "É preciso atravessar a Estação Shinagawa por dentro — usado em 26/04",
+        label: "Estação Shinagawa",
+        nome: "Shinkansen, Keikyu e ônibus para o Fuji (saída Konan)",
+        detalhe: "1 estação pela JR Yamanote (~3 min) — usada em 22/04 e 26/04",
         Icon: IconBus,
+      },
+      {
+        label: "Rio Meguro",
+        nome: "Caminhada à beira do rio",
+        detalhe: "~1 min a pé",
+        Icon: IconStore,
       },
     ],
     informacoesUteis: [
-      { label: "Quarto", texto: "Pedido do grupo: 4 camas individuais (sem beliche) e espaço para abrir as malas — categoria a confirmar na reserva." },
-      { label: "Café da manhã", texto: "Confirmar se está incluído na tarifa." },
+      { label: "Quartos", texto: "2 quartos duplos (Moderate), não fumantes, cada um com 2 camas de solteiro, para 2 adultos. Titulares: Flavia Yuri Shiguematsu e Fabiana Mari Shiguematsu." },
+      { label: "Café da manhã", texto: "Incluído na reserva, nos dois quartos." },
+      { label: "Check-in", texto: "A partir das 14h, sem horário limite. Apresentem o voucher e o passaporte de todos os hóspedes." },
       { label: "Taxa de hospedagem", texto: "Tóquio cobra uma taxa municipal por pessoa e por noite, paga no hotel." },
     ],
   },
   {
     cidade: "Kyoto",
-    nome: "Nishiyama Ryokan",
-    bairro: "Gokomachi-Nijo, Nakagyo-ku",
-    endereco: "433 Yamamoto-cho, Gokomachi-dori Nijo-sagaru, Nakagyo-ku, Kyoto 604-0933",
-    enderecoJapones: "〒604-0933 京都府京都市中京区御幸町通二条下ル山本町433",
-    telefone: "+81 75-222-1166",
-    checkin: "Das 16h00 às 21h00",
-    checkout: "Até às 10h30",
+    nome: "Ryokan Tazuru",
+    bairro: "Kiyamachi, Shimogyo-ku",
+    endereco: "179-1 Minoya-cho, Kiyamachi-dori Matsubara-agaru, Shimogyo-ku, Kyoto 600-8015",
+    enderecoJapones: "〒600-8015 京都府京都市下京区木屋町通松原上ル美濃屋町179-1",
+    checkin: "A partir das 15h00",
+    checkout: "Até às 11h00",
     estrutura: [
-      { label: "Wi-Fi grátis", Icon: IconWifi },
+      { label: "Wi-Fi grátis nas áreas comuns", Icon: IconWifi },
       { label: "Banho público (ofurô)", Icon: IconWasher },
       { label: "Restaurante", Icon: IconFork },
-      { label: "Massagem no quarto, sob reserva", Icon: IconClock },
+      { label: "Guarda-volumes", Icon: IconSuitcase },
+    ],
+    essenciais: [
+      {
+        label: "Rua Kawaramachi",
+        nome: "Lojas, restaurantes e conveniências",
+        detalhe: "~2 min a pé",
+        Icon: IconStore,
+      },
+      {
+        label: "Gion e Pontocho",
+        nome: "Restaurantes e a beira do Rio Kamo",
+        detalhe: "~10–15 min a pé",
+        Icon: IconFork,
+      },
+      {
+        label: "Estação Kyoto (JR)",
+        nome: "Shinkansen e trens para Osaka",
+        detalhe: "~10–15 min de táxi",
+        Icon: IconShinkansen,
+      },
+    ],
+    informacoesUteis: [
+      { label: "Quartos", texto: "2 quartos em estilo japonês, com piso de tatame e futon: 1 triplo (titular Flavia Yuri Shiguematsu) e 1 duplo (titular Fabiana Mari Shiguematsu)." },
+      { label: "No ryokan", texto: "Tirem os sapatos na entrada dos quartos. Para o táxi, mostrem o endereço em japonês acima." },
+      { label: "Café da manhã", texto: "Não consta no voucher — confirmar com a Ajisai antes da viagem." },
+    ],
+  },
+  {
+    cidade: "Osaka",
+    nome: "Hotel Monterey Grasmere Osaka",
+    bairro: "Minatomachi, Naniwa-ku (Namba)",
+    endereco: "1-2-3 Minatomachi, Naniwa-ku, Osaka 556-0017",
+    enderecoJapones: "〒556-0017 大阪府大阪市浪速区湊町1-2-3",
+    telefone: "+81 6-6645-7111",
+    checkin: "A partir das 15h00 (sem check-in antecipado)",
+    checkout: "Até às 11h00",
+    estrutura: [
+      { label: "Wi-Fi grátis", Icon: IconWifi },
+      { label: "Café da manhã incluído", Icon: IconFork },
+      { label: "Restaurantes com vista da cidade", Icon: IconFork },
+      { label: "Lojas e conveniência no térreo", Icon: IconStore },
       { label: "Guarda-volumes", Icon: IconSuitcase },
     ],
     essenciais: [
       {
         label: "Estação",
-        nome: "Kyoto Shiyakusho-mae (Tozai Line)",
-        detalhe: "~7 min a pé",
+        nome: "JR Namba — conectada ao prédio (trem para Nara)",
+        detalhe: "~1–3 min a pé",
         Icon: IconMetro,
       },
       {
-        label: "Rua Kawaramachi",
-        nome: "Lojas, restaurantes e conveniências",
-        detalhe: "~4 min a pé",
-        Icon: IconStore,
+        label: "Ônibus para o aeroporto",
+        nome: "Terminal OCAT — Airport Limousine para Kansai (KIX)",
+        detalhe: "No próprio prédio · ~50 min até o aeroporto — usado em 02/05",
+        Icon: IconBus,
       },
       {
-        label: "Estação Kyoto (JR)",
-        nome: "Shinkansen e trens para Osaka",
-        detalhe: "~15 min de táxi",
-        Icon: IconShinkansen,
-      },
-    ],
-    informacoesUteis: [
-      { label: "Recepção", texto: "Não funciona 24h — avisem o ryokan se a chegada passar das 21h." },
-      { label: "Café da manhã", texto: "Confirmar se está incluído na tarifa." },
-      { label: "Quarto", texto: "Pedido do grupo: 4 camas individuais e conforto para os viajantes mais velhos — confirmar se o quarto tem camas ou futons sobre tatame." },
-    ],
-  },
-  {
-    cidade: "Osaka",
-    nome: "Hotel Keihan Namba Grande",
-    bairro: "Namba-naka, Naniwa-ku",
-    endereco: "2-11-13 Namba-naka, Naniwa-ku, Osaka 556-0011",
-    enderecoJapones: "〒556-0011 大阪府大阪市浪速区難波中2-11-13",
-    site: "https://namba.hotelkeihan.co.jp/",
-    checkin: "Das 15h00 às 23h00",
-    checkout: "Até às 11h00",
-    estrutura: [
-      { label: "Wi-Fi grátis", Icon: IconWifi },
-      { label: "Recepção 24h", Icon: IconClock },
-      { label: "Restaurante — café da manhã em buffet", Icon: IconFork },
-      { label: "Academia", Icon: IconDumbbell },
-      { label: "Lavanderia", Icon: IconWasher },
-    ],
-    essenciais: [
-      {
-        label: "Estação",
-        nome: "Namba (Nankai) — trem Rapi:t para o Aeroporto de Kansai",
-        detalhe: "~6 min a pé",
-        Icon: IconMetro,
-      },
-      {
-        label: "Shopping",
-        nome: "Namba Parks",
-        detalhe: "Ao lado do hotel",
-        Icon: IconStore,
-      },
-      {
-        label: "Mercado Kuromon e Dotonbori",
+        label: "Dotonbori e Mercado Kuromon",
         nome: "Comida de rua e compras",
-        detalhe: "~11–15 min a pé",
+        detalhe: "Dotonbori ~10 min a pé · Kuromon ~20 min a pé",
         Icon: IconFork,
       },
     ],
     informacoesUteis: [
-      { label: "Quarto", texto: "Pedido do grupo: 4 camas individuais, sem beliche — confirmar a categoria (o quarto familiar do hotel para 5 pessoas usa beliches)." },
-      { label: "Café da manhã", texto: "Confirmar se está incluído na tarifa." },
+      { label: "Quartos", texto: "2 quartos duplos não fumantes, com vista para a cidade, cada um com 2 camas de solteiro, para 2 adultos. Titulares: Flavia Yuri Shiguematsu e Fabiana Mari Shiguematsu." },
+      { label: "Café da manhã", texto: "Incluído na reserva, nos dois quartos." },
+      { label: "Check-in", texto: "A partir das 15h; o hotel não oferece check-in antecipado — antes disso, a recepção guarda as malas." },
     ],
   },
 ];
