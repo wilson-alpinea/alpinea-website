@@ -4024,16 +4024,17 @@ function PassagemBasicaGrade() {
           <p className="mt-2 text-[13px] text-[#626B75]">{direcao.notaFinal}</p>
           <div className="mt-3 border-t border-black/[0.06] pt-3">
             <p className="mb-1.5 text-[12px] font-medium uppercase tracking-[0.06em] text-[#8A929B]">Assentos confirmados</p>
-            <ul className="grid grid-cols-2 gap-x-3 gap-y-1">
-              {direcao.assentos.map((a) => (
-                <li key={a.nome} className="flex items-baseline justify-between gap-2 text-[13px]">
-                  <span className="truncate text-[#20252B]">{a.nome}</span>
-                  <span className="shrink-0">
-                    <span className="font-semibold text-[#20252B]">{a.assento}</span> <span className="text-[#8A929B]">{a.posicao}</span>
-                  </span>
-                </li>
+            {/* Tabela de 3 colunas (passageira · assento · posição), uma
+                passageira por linha, para tudo ficar alinhado (07/dez/2026). */}
+            <div className="grid grid-cols-[minmax(0,1fr)_3rem_4.5rem] items-baseline text-[13px]">
+              {direcao.assentos.map((a, i) => (
+                <div key={a.nome} className={`contents ${i > 0 ? "[&>*]:border-t [&>*]:border-black/[0.05]" : ""}`}>
+                  <span className="truncate py-1.5 text-[#20252B]">{a.nome}</span>
+                  <span className="py-1.5 text-right font-semibold tabular-nums text-[#20252B]">{a.assento}</span>
+                  <span className="py-1.5 pl-2.5 text-[#8A929B]">{a.posicao}</span>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
       ))}
