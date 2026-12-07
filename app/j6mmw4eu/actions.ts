@@ -9,7 +9,7 @@ import { CAMPOS_EDITAVEIS, isStatusAgencia, type Agencia, type Alteracao } from 
 
 const DATA = /^\d{4}-\d{2}-\d{2}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const LIMITE: Record<string, number> = { contato_nome: 120, contato_email: 160, proximo_passo: 300, responsavel: 60, observacoes: 4000 };
+const LIMITE: Record<string, number> = { contato_nome: 120, contato_email: 160, contato_whatsapp: 40, proximo_passo: 300, responsavel: 60, observacoes: 4000 };
 
 export async function salvarAgencia(ordem: number, alteracao: Alteracao, autor: string): Promise<{ ok: true; agencia: Agencia } | { ok: false; erro: string }> {
   if (!Number.isInteger(ordem) || ordem < 1 || ordem > 10000) return { ok: false, erro: "Agência inválida." };
@@ -27,6 +27,11 @@ export async function salvarAgencia(ordem: number, alteracao: Alteracao, autor: 
     } else if (campo === "contato_email") {
       if (v && !EMAIL.test(v)) return { ok: false, erro: "E-mail do contato inválido." };
       update[campo] = v ? v.toLowerCase() : null;
+    } else if (campo === "contato_whatsapp") {
+      // WhatsApp (07/dez/2026): aceita com ou sem máscara; guarda só "+" e dígitos.
+      const digitos = (v ?? "").replace(/\D/g, "");
+      if (v && (digitos.length < 10 || digitos.length > 15)) return { ok: false, erro: "WhatsApp do contato inválido (use DDD + número)." };
+      update[campo] = digitos ? (v!.trim().startsWith("+") ? `+${digitos}` : digitos) : null;
     } else {
       update[campo] = v ? v.slice(0, LIMITE[campo] ?? 500) : null;
     }

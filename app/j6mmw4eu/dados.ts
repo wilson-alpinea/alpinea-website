@@ -6,6 +6,7 @@ export const STATUS_AGENCIA = [
   { id: "a_abordar", label: "A abordar", cor: "#59636F", fundo: "#F1F3F5", forte: "#9AA2AB" },
   { id: "buscando_contato", label: "Buscando contato", cor: "#946200", fundo: "#FFF4DE", forte: "#E0A526" },
   { id: "email_enviado", label: "E-mail enviado", cor: "#24476B", fundo: "#EAF1F8", forte: "#2F80C9" },
+  { id: "whatsapp_enviado", label: "WhatsApp enviado", cor: "#1F6B4A", fundo: "#E6F4EC", forte: "#25A366" },
   { id: "follow_up", label: "Follow-up enviado", cor: "#1C6EA8", fundo: "#E1EFFA", forte: "#5AA6E6" },
   { id: "respondeu", label: "Respondeu", cor: "#665582", fundo: "#F0EBF7", forte: "#8E6FC4" },
   { id: "reuniao", label: "Reunião marcada", cor: "#5B3BA8", fundo: "#EDE5FB", forte: "#7C4FD1" },
@@ -48,6 +49,8 @@ export type Agencia = {
   contato_nome: string | null;
   contato_email: string | null;
   email_enviado_em: string | null;
+  contato_whatsapp: string | null;
+  whatsapp_enviado_em: string | null;
   ultimo_contato_em: string | null;
   proximo_passo: string | null;
   proximo_em: string | null;
@@ -63,6 +66,8 @@ export const CAMPOS_EDITAVEIS = [
   "contato_nome",
   "contato_email",
   "email_enviado_em",
+  "contato_whatsapp",
+  "whatsapp_enviado_em",
   "ultimo_contato_em",
   "proximo_passo",
   "proximo_em",

@@ -40,6 +40,27 @@ const hoje = () => new Date(Date.now() - 3 * 3600_000).toISOString().slice(0, 10
 const dataBR = (iso: string | null) => (iso ? iso.slice(0, 10).split("-").reverse().join("/") : "—");
 const dataCurtaBR = (iso: string | null) => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}` : "—");
 const dataHoraBR = (iso: string | null) => (iso ? new Date(iso).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }) : "");
+// WhatsApp como alternativa ao e-mail (Wilson, 07/dez/2026). O botão abre a
+// conversa no WhatsApp com a mensagem de apresentação já escrita; o envio é
+// marcado à parte ("Enviei … hoje"), igual ao e-mail.
+const linkWhatsApp = (numero: string | null, texto: string) => {
+  const d = (numero ?? "").replace(/\D/g, "");
+  if (d.length < 10) return null;
+  const comPais = numero!.trim().startsWith("+") || d.length > 11 ? d : `55${d}`;
+  return `https://wa.me/${comPais}?text=${encodeURIComponent(texto)}`;
+};
+const primeiroNome = (nome: string | null) => (nome ?? "").split(/[—–-]/)[0].trim().split(/\s+/)[0] ?? "";
+const mensagemWhatsApp = (a: Agencia, autor: string) => {
+  const nome = primeiroNome(a.contato_nome);
+  const quem = autor.trim() || "Wilson";
+  return [
+    `Olá${nome ? `, ${nome}` : ""}! Aqui é ${quem}, da Alpinea (grupo Ajisai).`,
+    "",
+    "Somos especializados em viagens privativas para o Japão e trabalhamos com agências como parceiro local: o cliente continua de vocês e vocês recebem comissão por viagem confirmada.",
+    "",
+    `Posso te mandar um resumo rápido de como funciona a parceria com a ${a.conta}?`,
+  ].join("\n");
+};
 const numPrioridade = (p: string | null) => (p ?? "").trim().charAt(0);
 const atrasada = (a: Agencia, dia: string) => !!a.proximo_em && a.proximo_em < dia && !FINAIS.includes(a.status);
 
@@ -50,7 +71,7 @@ function noGrupo(a: Agencia, g: Grupo, dia: string) {
     case "abordar":
       return a.status === "a_abordar" || a.status === "buscando_contato";
     case "contatados":
-      return !!a.email_enviado_em;
+      return !!a.email_enviado_em || !!a.whatsapp_enviado_em;
     case "conversa":
       return ["respondeu", "reuniao", "proposta"].includes(a.status);
     case "parceiro":
@@ -101,15 +122,29 @@ function LinhaAgencia({ a, n, autor, aoSalvar }: { a: Agencia; n: number; autor:
     });
   };
   // E-mail registrado com a agência ainda "a abordar": avança para "E-mail enviado".
+  // Mesmo para o WhatsApp: "a abordar" → "WhatsApp enviado".
   const avancaStatus = (alteracao: Alteracao) => {
-    if (alteracao.email_enviado_em && !a.email_enviado_em && (a.status === "a_abordar" || a.status === "buscando_contato")) alteracao.status = "email_enviado";
+    const inicial = a.status === "a_abordar" || a.status === "buscando_contato";
+    if (inicial && alteracao.email_enviado_em && !a.email_enviado_em) alteracao.status = "email_enviado";
+    else if (inicial && alteracao.whatsapp_enviado_em && !a.whatsapp_enviado_em) alteracao.status = "whatsapp_enviado";
     return alteracao;
   };
+  // Desfazer clique por engano (Wilson, 27/nov/2026): limpa a data do canal e,
+  // se o status veio desse envio, volta para o outro canal ou para "A abordar".
+  const desfazer = (canal: "email" | "whatsapp") => {
+    const campo = canal === "email" ? "email_enviado_em" : "whatsapp_enviado_em";
+    const outro = canal === "email" ? a.whatsapp_enviado_em : a.email_enviado_em;
+    const alteracao: Alteracao = { [campo]: "" };
+    if (a.ultimo_contato_em === a[campo] && a.ultimo_contato_em !== outro) alteracao.ultimo_contato_em = outro ?? "";
+    if (a.status === `${canal}_enviado`) alteracao.status = outro ? (canal === "email" ? "whatsapp_enviado" : "email_enviado") : "a_abordar";
+    salvar(alteracao);
+  };
+  const linkWa = linkWhatsApp(a.contato_whatsapp, mensagemWhatsApp(a, autor()));
 
   const enviarForm = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    const campos = ["contato_nome", "contato_email", "email_enviado_em", "ultimo_contato_em", "proximo_passo", "proximo_em", "responsavel", "observacoes"] as const;
+    const campos = ["contato_nome", "contato_email", "email_enviado_em", "contato_whatsapp", "whatsapp_enviado_em", "ultimo_contato_em", "proximo_passo", "proximo_em", "responsavel", "observacoes"] as const;
     const alteracao = Object.fromEntries(campos.map((c) => [c, String(f.get(c) ?? "")])) as Alteracao;
     alteracao.observacoes = comMarcaForte(alteracao.observacoes ?? "", f.get("contato_forte") === "on");
     salvar(avancaStatus(alteracao));
@@ -117,7 +152,7 @@ function LinhaAgencia({ a, n, autor, aoSalvar }: { a: Agencia; n: number; autor:
 
   return (
     <li className={`${CARD} overflow-hidden transition ${forte ? "border-l-4" : ""} ${aberto ? "ring-1 ring-black/10" : "hover:border-black/15"}`} style={forte ? { borderLeftColor: OURO.forte } : undefined}>
-      <div className="grid items-center gap-3 px-4 py-3.5 md:grid-cols-[minmax(0,2.3fr)_minmax(0,1.25fr)_minmax(0,1.15fr)_minmax(0,1.7fr)_2rem] md:gap-4">
+      <div className="grid items-center gap-3 px-4 py-3.5 md:grid-cols-[minmax(0,2.1fr)_minmax(0,1.2fr)_minmax(0,1.5fr)_minmax(0,1.55fr)_2rem] md:gap-4">
         <button type="button" onClick={() => setAberto((v) => !v)} aria-expanded={aberto} className="min-w-0 text-left">
           {/* Numeração sequencial na ordem da lista (Wilson, 27/nov/2026) — não o nº da linha da planilha. */}
           <span className="flex items-baseline gap-2.5">
@@ -163,43 +198,43 @@ function LinhaAgencia({ a, n, autor, aoSalvar }: { a: Agencia; n: number; autor:
           </svg>
         </label>
 
-        <div className="text-[13px]">
-          {a.email_enviado_em ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F4EE] px-2.5 py-1 font-medium text-[#28665D]">
-              <svg aria-hidden="true" viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2">
-                <path d="M4.5 10.5l3.5 3.5 7.5-8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              E-mail {dataCurtaBR(a.email_enviado_em)}
-              {/* Desfazer clique por engano (Wilson, 27/nov/2026): limpa a data e,
-                  se o status foi para "E-mail enviado", volta para "A abordar". */}
-              <button
-                type="button"
-                disabled={pendente}
-                onClick={() =>
-                  salvar({
-                    email_enviado_em: "",
-                    ...(a.ultimo_contato_em === a.email_enviado_em ? { ultimo_contato_em: "" } : {}),
-                    ...(a.status === "email_enviado" ? { status: "a_abordar" } : {}),
-                  })
-                }
-                aria-label="Desfazer e-mail enviado"
-                title="Desfazer (não enviei)"
-                className="-mr-1 ml-0.5 flex h-4 w-4 items-center justify-center rounded-full text-[#28665D]/70 hover:bg-[#28665D]/15 hover:text-[#28665D] disabled:opacity-50"
-              >
-                <svg aria-hidden="true" viewBox="0 0 20 20" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.4">
-                  <path d="M6 6l8 8M14 6l-8 8" strokeLinecap="round" />
+        {/* Primeiro contato: e-mail e/ou WhatsApp (Wilson, 07/dez/2026). */}
+        <div className="flex flex-wrap items-center gap-1.5 text-[13px]">
+          {([
+            ["email", "E-mail", a.email_enviado_em],
+            ["whatsapp", "WhatsApp", a.whatsapp_enviado_em],
+          ] as const).map(([canal, nome, data]) =>
+            data ? (
+              <span key={canal} className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F4EE] px-2.5 py-1 font-medium text-[#28665D]">
+                <svg aria-hidden="true" viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <path d="M4.5 10.5l3.5 3.5 7.5-8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
+                {nome} {dataCurtaBR(data)}
+                <button
+                  type="button"
+                  disabled={pendente}
+                  onClick={() => desfazer(canal)}
+                  aria-label={`Desfazer ${nome} enviado`}
+                  title="Desfazer (não enviei)"
+                  className="-mr-1 ml-0.5 flex h-4 w-4 items-center justify-center rounded-full text-[#28665D]/70 hover:bg-[#28665D]/15 hover:text-[#28665D] disabled:opacity-50"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 20 20" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.4">
+                    <path d="M6 6l8 8M14 6l-8 8" strokeLinecap="round" />
+                  </svg>
+                </button>
+              </span>
+            ) : (
+              <button
+                key={canal}
+                type="button"
+                onClick={() => salvar(avancaStatus({ [canal === "email" ? "email_enviado_em" : "whatsapp_enviado_em"]: dia, ultimo_contato_em: dia }))}
+                disabled={pendente}
+                title={`Marcar ${nome.toLowerCase()} enviado hoje`}
+                className="rounded-full border border-[#24476B]/30 bg-white px-3 py-1 text-[12px] font-medium text-[#24476B] transition hover:border-[#24476B] hover:bg-[#EAF1F8] disabled:opacity-50"
+              >
+                Enviei {nome === "E-mail" ? "e-mail" : "WhatsApp"} hoje
               </button>
-            </span>
-          ) : (
-            <button
-              type="button"
-              onClick={() => salvar(avancaStatus({ email_enviado_em: dia, ultimo_contato_em: dia }))}
-              disabled={pendente}
-              className="rounded-full border border-[#24476B]/30 bg-white px-3 py-1 text-[12px] font-medium text-[#24476B] transition hover:border-[#24476B] hover:bg-[#EAF1F8] disabled:opacity-50"
-            >
-              Enviei o e-mail hoje
-            </button>
+            ),
           )}
         </div>
 
@@ -281,8 +316,28 @@ function LinhaAgencia({ a, n, autor, aoSalvar }: { a: Agencia; n: number; autor:
               <input name="contato_email" type="email" defaultValue={a.contato_email ?? ""} maxLength={160} className={CAMPO} />
             </label>
             <label>
+              <span className={ROTULO}>WhatsApp do contato</span>
+              <input name="contato_whatsapp" type="tel" inputMode="tel" defaultValue={a.contato_whatsapp ?? ""} maxLength={40} placeholder="(11) 91234-5678" className={CAMPO} />
+            </label>
+            <div className="flex items-end">
+              {linkWa ? (
+                <a href={linkWa} target="_blank" rel="noreferrer" className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#25A366] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#1F8C57]">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
+                    <path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 000-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.7-1.2 2.2 2.2 0 00.2-1.2c-.1-.1-.3-.2-.6-.3z" />
+                  </svg>
+                  Abrir WhatsApp com a mensagem
+                </a>
+              ) : (
+                <p className="pb-2.5 text-[12px] text-[#8A929B]">Salve o WhatsApp do contato para abrir a conversa com a mensagem pronta.</p>
+              )}
+            </div>
+            <label>
               <span className={ROTULO}>E-mail enviado em</span>
               <input name="email_enviado_em" type="date" defaultValue={a.email_enviado_em ?? ""} className={CAMPO} />
+            </label>
+            <label>
+              <span className={ROTULO}>WhatsApp enviado em</span>
+              <input name="whatsapp_enviado_em" type="date" defaultValue={a.whatsapp_enviado_em ?? ""} className={CAMPO} />
             </label>
             <label>
               <span className={ROTULO}>Último contato</span>
@@ -362,7 +417,7 @@ export function Checklist({ inicial }: { inicial: Agencia[] }) {
     { id: "", titulo: "Agências", cor: "#24476B", fundo: "#FFFFFF", n: agencias.length },
     { id: "forte", titulo: "Contato forte", cor: OURO.forte, fundo: OURO.fundo, n: agencias.filter(ehForte).length },
     { id: "abordar", titulo: "A abordar", cor: "#59636F", fundo: "#F7F8F9", n: agencias.filter((a) => noGrupo(a, "abordar", dia)).length },
-    { id: "contatados", titulo: "E-mails enviados", cor: "#2F80C9", fundo: "#F4F8FD", n: agencias.filter((a) => noGrupo(a, "contatados", dia)).length },
+    { id: "contatados", titulo: "Contatados", cor: "#2F80C9", fundo: "#F4F8FD", n: agencias.filter((a) => noGrupo(a, "contatados", dia)).length },
     { id: "conversa", titulo: "Em conversa", cor: "#7C4FD1", fundo: "#F7F3FD", n: agencias.filter((a) => noGrupo(a, "conversa", dia)).length },
     { id: "parceiro", titulo: "Parceiros", cor: "#3A8C5A", fundo: "#F2F9F5", n: agencias.filter((a) => noGrupo(a, "parceiro", dia)).length },
     { id: "atrasados", titulo: "Atrasados", cor: "#B42318", fundo: "#FEF6F5", n: agencias.filter((a) => noGrupo(a, "atrasados", dia)).length },
@@ -375,7 +430,7 @@ export function Checklist({ inicial }: { inicial: Agencia[] }) {
       if (status && a.status !== status) return false;
       if (busca) {
         const t = busca.toLowerCase();
-        const alvo = [a.conta, a.grupo, a.perfil, a.contato_nome, a.contato_email, a.responsavel].filter(Boolean).join(" ").toLowerCase();
+        const alvo = [a.conta, a.grupo, a.perfil, a.contato_nome, a.contato_email, a.contato_whatsapp, a.responsavel].filter(Boolean).join(" ").toLowerCase();
         if (!alvo.includes(t)) return false;
       }
       return true;
@@ -469,10 +524,10 @@ export function Checklist({ inicial }: { inicial: Agencia[] }) {
       </section>
 
       <div>
-        <div className="mb-2 hidden px-4 text-[12px] font-medium text-[#8A929B] md:grid md:grid-cols-[minmax(0,2.3fr)_minmax(0,1.25fr)_minmax(0,1.15fr)_minmax(0,1.7fr)_2rem] md:gap-4">
+        <div className="mb-2 hidden px-4 text-[12px] font-medium text-[#8A929B] md:grid md:grid-cols-[minmax(0,2.1fr)_minmax(0,1.2fr)_minmax(0,1.5fr)_minmax(0,1.55fr)_2rem] md:gap-4">
           <span className="pl-[2.125rem]">Agência · {visiveis.length}</span>
           <span>Status</span>
-          <span>E-mail</span>
+          <span>Primeiro contato</span>
           <span>Próximo passo</span>
           <span />
         </div>
