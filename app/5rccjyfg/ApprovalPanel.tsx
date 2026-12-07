@@ -3966,6 +3966,57 @@ function InlineAlert({ text }: { text: string }) {
 // aparecem no painel — ficam só no documento da Emirates.
 type PassagemVoo = { voo: string; trecho: string; data: string; hora?: string };
 
+// Cor e sigla de cada passageira — as mesmas da marcação de assentos enviada
+// ao cliente (02/dez/2026), usadas na lista e no mapa de assentos.
+const PASSAGEIRA_COR: Record<string, { cor: string; sigla: string }> = {
+  "Maria Alice": { cor: "#8E7CC3", sigla: "MA" },
+  Lourdes: { cor: "#C4547D", sigla: "LO" },
+  Flavia: { cor: "#2F2A55", sigla: "FL" },
+  "Fabiana Mari": { cor: "#1C7A4A", sigla: "FA" },
+};
+
+// Mapa do bloco de 3 assentos (A janela · B meio · C corredor), no estilo do
+// documento de marcação de assentos: uma linha por fileira usada pelo grupo.
+function MapaAssentos({ assentos }: { assentos: { nome: string; assento: string }[] }) {
+  const colunas = ["A", "B", "C"];
+  const fileiras = Array.from(new Set(assentos.map((a) => a.assento.slice(0, -1)))).sort((x, y) => Number(x) - Number(y));
+  const quem = (f: string, c: string) => assentos.find((a) => a.assento === `${f}${c}`);
+  return (
+    <div className="shrink-0" aria-label="Mapa dos assentos">
+      <div className="grid grid-cols-[1.5rem_repeat(3,2rem)] gap-1.5 text-center">
+        <span />
+        {colunas.map((c) => (
+          <span key={c} className="text-[11px] font-semibold text-[#8A929B]">
+            {c}
+          </span>
+        ))}
+        {fileiras.map((f) => (
+          <div key={f} className="contents">
+            <span className="flex items-center justify-end pr-0.5 text-[11px] font-semibold tabular-nums text-[#8A929B]">{f}</span>
+            {colunas.map((c) => {
+              const p = quem(f, c);
+              const info = p ? PASSAGEIRA_COR[p.nome] : null;
+              return info ? (
+                <span
+                  key={c}
+                  title={`${p!.nome} · ${f}${c}`}
+                  className="flex h-8 items-center justify-center rounded-md text-[11px] font-bold text-white"
+                  style={{ backgroundColor: info.cor }}
+                >
+                  {info.sigla}
+                </span>
+              ) : (
+                <span key={c} aria-hidden="true" className="h-8 rounded-md bg-[#E9E6F2]" />
+              );
+            })}
+          </div>
+        ))}
+      </div>
+      <p className="mt-1.5 text-center text-[11px] text-[#8A929B]">A janela · C corredor</p>
+    </div>
+  );
+}
+
 const PASSAGEM_DIRECOES: {
   label: "IDA" | "VOLTA";
   periodo: string;
@@ -4024,16 +4075,22 @@ function PassagemBasicaGrade() {
           <p className="mt-2 text-[13px] text-[#626B75]">{direcao.notaFinal}</p>
           <div className="mt-3 border-t border-black/[0.06] pt-3">
             <p className="mb-1.5 text-[12px] font-medium uppercase tracking-[0.06em] text-[#8A929B]">Assentos confirmados</p>
-            {/* Tabela de 3 colunas (passageira · assento · posição), uma
-                passageira por linha, para tudo ficar alinhado (07/dez/2026). */}
-            <div className="grid grid-cols-[minmax(0,1fr)_3rem_4.5rem] items-baseline text-[13px]">
-              {direcao.assentos.map((a, i) => (
-                <div key={a.nome} className={`contents ${i > 0 ? "[&>*]:border-t [&>*]:border-black/[0.05]" : ""}`}>
-                  <span className="truncate py-1.5 text-[#20252B]">{a.nome}</span>
-                  <span className="py-1.5 text-right font-semibold tabular-nums text-[#20252B]">{a.assento}</span>
-                  <span className="py-1.5 pl-2.5 text-[#8A929B]">{a.posicao}</span>
-                </div>
-              ))}
+            {/* Lista (passageira · assento · posição) ao lado do mapa do
+                bloco de assentos, com a cor de cada passageira (07/dez/2026). */}
+            <div className="flex flex-wrap items-start gap-4">
+              <div className="grid min-w-[14rem] flex-1 grid-cols-[minmax(0,1fr)_3rem_4.5rem] items-baseline text-[13px]">
+                {direcao.assentos.map((a, i) => (
+                  <div key={a.nome} className={`contents ${i > 0 ? "[&>*]:border-t [&>*]:border-black/[0.05]" : ""}`}>
+                    <span className="flex min-w-0 items-center gap-2 py-1.5 text-[#20252B]">
+                      <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: PASSAGEIRA_COR[a.nome]?.cor }} />
+                      <span className="truncate">{a.nome}</span>
+                    </span>
+                    <span className="py-1.5 text-right font-semibold tabular-nums text-[#20252B]">{a.assento}</span>
+                    <span className="py-1.5 pl-2.5 text-[#8A929B]">{a.posicao}</span>
+                  </div>
+                ))}
+              </div>
+              <MapaAssentos assentos={direcao.assentos} />
             </div>
           </div>
         </div>
