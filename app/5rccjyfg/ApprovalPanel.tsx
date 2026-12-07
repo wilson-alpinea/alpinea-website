@@ -7382,11 +7382,12 @@ export function ApprovalPanel({
 
         <div
           ref={daysMenuRef}
-          className="flex flex-wrap items-start justify-center gap-x-5 gap-y-5 px-6 pt-6 sm:gap-x-7 sm:px-10"
+          className="grid grid-cols-4 justify-items-center gap-y-5 px-6 pt-6 sm:grid-cols-6 sm:px-10 lg:grid-cols-12"
         >
-          {/* Os cards de dia ficam sempre visíveis (quebra de linha), sem
-              rolagem horizontal — o cliente precisa ver todas as opções de
-              uma vez, não descobrir que precisa arrastar pro lado. */}
+          {/* Os cards de dia ficam sempre visíveis, sem rolagem horizontal —
+              o cliente precisa ver todas as opções de uma vez. Grade com
+              4, 6 ou 12 colunas (07/dez/2026): os 12 dias sempre fecham
+              linhas completas, sem um círculo sobrando sozinho embaixo. */}
           {DAYS.map((d, index) => {
             const active = index === activeDay && viewMode === "dia";
             return (
@@ -7471,25 +7472,15 @@ export function ApprovalPanel({
         <p className="px-6 pt-6 text-[12px] font-semibold text-[#20252B]/60 sm:px-10">
           Hotéis
         </p>
-        <div className="flex flex-wrap items-start justify-center gap-x-5 gap-y-5 px-6 pt-3 sm:gap-x-7 sm:px-10">
-          {DAYS.map((d, index) => {
-            const isHotelSlot = index >= 0 && index <= 2;
-
-            if (!isHotelSlot) {
-              return (
-                <div
-                  key={d.day}
-                  aria-hidden="true"
-                  className="hidden h-14 w-14 shrink-0 opacity-0 sm:block"
-                />
-              );
-            }
-
+        {/* Mesma grade dos dias: os hotéis ocupam as primeiras colunas,
+            alinhados com os círculos de cima. */}
+        <div className="grid grid-cols-4 justify-items-center gap-y-5 px-6 pt-3 sm:grid-cols-6 sm:px-10 lg:grid-cols-12">
+          {HOTEIS.map((h, index) => {
             const active = index === hotelCity && viewMode === "hotel";
 
             return (
               <button
-                key={d.day}
+                key={h.cidade}
                 type="button"
                 onClick={() => {
                   setHotelCity(index);
@@ -7512,7 +7503,7 @@ export function ApprovalPanel({
                     active ? "text-[#20252B]" : "text-[#20252B]/65"
                   }`}
                 >
-                  {HOTEIS[index].cidade}
+                  {h.cidade}
                 </span>
               </button>
             );
