@@ -274,13 +274,25 @@ export default function AprovacaoRoteiroPage() {
             <div className="border-t border-black/[0.06] p-5 md:p-6">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               {[
-                { rotulo: "Viajantes", valor: "4 adultos" },
+                {
+                  rotulo: "Viajantes",
+                  valor: "4 adultos",
+                  // Nomes como nas reservas (Wilson, 07/dez/2026).
+                  nomes: ["Maria Alice Yoko Shiguematsu", "Lourdes Etsuko Yamamoto", "Flavia Yuri Shiguematsu", "Fabiana Mari Shiguematsu"],
+                },
                 { rotulo: "Período", valor: "21 Abr – 02 Mai 2027" },
                 { rotulo: "Hospedagem", valor: "Tokyo 5 · Kyoto 3 · Osaka 3 noites" },
-              ].map((c) => (
+              ].map((c: { rotulo: string; valor: string; nomes?: string[] }) => (
                 <div key={c.rotulo} className="rounded-xl bg-[#F5F6F8] px-4 py-3">
                   <p className="text-[13px] text-[#626B75]">{c.rotulo}</p>
                   <p className="mt-0.5 text-[17px] font-semibold text-[#20252B]">{c.valor}</p>
+                  {c.nomes && (
+                    <ul className="mt-1.5 space-y-0.5 text-[13px] leading-5 text-[#3D454E]">
+                      {c.nomes.map((n) => (
+                        <li key={n}>{n}</li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               ))}
             </div>
