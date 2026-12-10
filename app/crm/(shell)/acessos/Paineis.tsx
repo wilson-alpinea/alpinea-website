@@ -13,7 +13,7 @@ import {
 } from "../../acessosActions";
 import { BOTAO_PERIGO, BOTAO_PRIMARIO, BOTAO_SECUNDARIO, CAMPO, LABEL, Painel, Spinner } from "../clientes/[id]/financeiro/ui";
 import type { EmpresaAcesso, Remuneracao, UsuarioAcesso } from "./AcessosPagina";
-import { NIVEIS_ACAO, PRODUTOS_PARCEIRO_GRUPOS, PRODUTOS_POR_CRM, nivelDe, type Permissoes, type RegraRemuneracao, type RemuneracaoProdutos } from "@/lib/crm/permissoes";
+import { CRMS_VER_TODOS, NIVEIS_ACAO, PRODUTOS_PARCEIRO_GRUPOS, PRODUTOS_POR_CRM, nivelDe, type Permissoes, type RegraRemuneracao, type RemuneracaoProdutos } from "@/lib/crm/permissoes";
 import { UNIDADES_CRM, UNIDADE_LABEL, type UnidadeCrm } from "@/lib/crm/unidades";
 import { Copiar, ERRO_CAMPO, Mensagem, PERFIS, rotuloPerfil } from "./comum";
 
@@ -121,6 +121,15 @@ function PermissoesConsultor({ inicial, cargo, estado }: { inicial: Permissoes |
           </div>
         </div>
       ))}
+      {crms.filter((u) => CRMS_VER_TODOS.includes(u)).map((u) => (
+        <div key={`todos_${u}`}>
+          <p className={LABEL}>Visão — {UNIDADE_LABEL[u]}</p>
+          <label className="mt-1 flex items-center gap-2 text-sm text-[#20252B]">
+            <input type="checkbox" name="ver_todos" value={u} defaultChecked={inicial?.verTodos.includes(u)} className={caixa} />
+            Ver todos os candidatos (não só os próprios)
+          </label>
+        </div>
+      ))}
       <div>
         <label className={LABEL} htmlFor="u-nivel">Nível de acesso</label>
         <select id="u-nivel" name="nivel" defaultValue={inicial ? nivelDe(inicial) : "ver"} className={CAMPO}>
@@ -132,7 +141,7 @@ function PermissoesConsultor({ inicial, cargo, estado }: { inicial: Permissoes |
       </div>
       {/* Wilson, 05/nov/2026: "deixar claro que consultor só vê os próprios leads, apenas admin vê tudo". */}
       <p className="rounded-lg border border-[#2f80c9]/25 bg-[#2f80c9]/[0.06] px-3.5 py-2.5 text-[13px] leading-5 text-[#26313B]">
-        <strong className="font-semibold">O consultor vê somente os próprios leads</strong> — os que ele criou ou que forem atribuídos a ele. Ele não vê os leads de outros consultores nem de parceiros. <strong className="font-semibold">Apenas administradores veem todos os leads.</strong>
+        <strong className="font-semibold">O consultor vê somente os próprios leads</strong> — os que ele criou ou que forem atribuídos a ele. Ele não vê os leads de outros consultores nem de parceiros. <strong className="font-semibold">Apenas administradores veem todos os leads</strong> — exceto no CRM de Empregos, se “Ver todos os candidatos” estiver marcado.
       </p>
     </div>
   );

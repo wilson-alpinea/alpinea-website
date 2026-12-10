@@ -11,7 +11,13 @@ export type Permissoes = {
   cadastrar: boolean;
   editar: boolean;
   deletar: boolean;
+  /** CRMs em que o consultor vê TODOS os registros, não só os dele
+   * (Wilson, 10/dez/2026 — caso Kahori no CRM de Empregos). */
+  verTodos: UnidadeCrm[];
 };
+
+/** CRMs em que dá para liberar "ver todos os registros". */
+export const CRMS_VER_TODOS: UnidadeCrm[] = ["empregos"];
 
 // Níveis de ação (Wilson, 29/out/2026: "SOMENTE CADASTRAR, SEM ACESSO DE EDIÇÃO / SOMENTE VISUALIZAR").
 export const NIVEIS_ACAO = [
@@ -109,7 +115,7 @@ export function produtosLiberadosParceiro(empresa: string[], usuario: string[]):
   return empresa.filter((p) => usuario.includes(p));
 }
 
-export const PERMISSOES_VAZIAS: Permissoes = { crms: [], produtos: {}, cadastrar: false, editar: false, deletar: false };
+export const PERMISSOES_VAZIAS: Permissoes = { crms: [], produtos: {}, cadastrar: false, editar: false, deletar: false, verTodos: [] };
 
 export function lerPermissoes(v: unknown): Permissoes {
   const o = (v && typeof v === "object" ? v : {}) as Partial<Permissoes>;
@@ -123,7 +129,8 @@ export function lerPermissoes(v: unknown): Permissoes {
   }
   const deletar = Boolean(o.deletar);
   const editar = Boolean(o.editar) || deletar;
-  return { crms, produtos, cadastrar: Boolean(o.cadastrar) || editar, editar, deletar };
+  const verTodos = Array.isArray(o.verTodos) ? o.verTodos.filter((u) => isUnidadeCrm(u) && CRMS_VER_TODOS.includes(u) && crms.includes(u)) : [];
+  return { crms, produtos, cadastrar: Boolean(o.cadastrar) || editar, editar, deletar, verTodos };
 }
 
 /** Produto `valor` visível no CRM? (null/undefined = item sem produto → visível) */

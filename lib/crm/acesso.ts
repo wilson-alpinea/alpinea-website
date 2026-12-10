@@ -150,5 +150,10 @@ export async function exigirDespachante(): Promise<Acesso> {
 }
 
 /** Consultor só enxerga os registros dele (responsavel_id = ele). Devolve o
- * id para filtrar, ou null para admin (vê tudo). */
-export const donoObrigatorio = (a: Acesso | null | undefined): string | null => (a?.papel === "consultor" ? a.userId : null);
+ * id para filtrar, ou null para admin (vê tudo). Com `unidade`, o consultor
+ * que tem "ver todos" naquele CRM (permissoes.verTodos) também recebe null. */
+export const donoObrigatorio = (a: Acesso | null | undefined, unidade?: UnidadeCrm): string | null => {
+  if (a?.papel !== "consultor") return null;
+  if (unidade && a.permissoes?.verTodos.includes(unidade)) return null;
+  return a.userId;
+};

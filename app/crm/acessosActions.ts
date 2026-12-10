@@ -200,7 +200,8 @@ function permissoesDoForm(formData: FormData) {
     const lista = formData.getAll(`prod_${u}`).map(String);
     if (lista.length) produtos[u] = lista;
   }
-  const permissoes = lerPermissoes({ crms, produtos, ...acoesDoNivel(String(formData.get("nivel") ?? "ver")) });
+  const verTodos = formData.getAll("ver_todos").map(String);
+  const permissoes = lerPermissoes({ crms, produtos, verTodos, ...acoesDoNivel(String(formData.get("nivel") ?? "ver")) });
   const cargo = String(formData.get("cargo") ?? "").trim().slice(0, 80) || null;
   return { permissoes, cargo };
 }

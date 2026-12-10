@@ -106,7 +106,7 @@ export default async function CandidatoPage({
   if (!c) notFound();
   {
     // Consultor: só os candidatos dele (migração 030).
-    const dono = donoObrigatorio(await obterAcesso());
+    const dono = donoObrigatorio(await obterAcesso(), "empregos");
     if (dono && c.responsavel_id !== dono) notFound();
   }
 

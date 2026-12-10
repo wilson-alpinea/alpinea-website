@@ -25,7 +25,7 @@ export const dynamic = "force-dynamic";
 export default async function CandidatosPage() {
   const supabase = await createClient();
   // Consultor: só os candidatos dele (migração 030).
-  const dono = donoObrigatorio(await obterAcesso());
+  const dono = donoObrigatorio(await obterAcesso(), "empregos");
   let consulta = supabase.from("candidaturas_vagas").select("*").order("created_at", { ascending: false }).limit(5000);
   if (dono) consulta = consulta.eq("responsavel_id", dono);
   const [rCand, rEntrevistas] = await Promise.all([
